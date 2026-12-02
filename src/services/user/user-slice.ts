@@ -1,19 +1,21 @@
 import { createAsyncThunk, createSlice, isPending, isRejected } from '@reduxjs/toolkit';
 
-import { login, logout, register } from '@utils/api';
-import { removeTokens, saveTokens } from '@utils/local-storage';
+import { getUser, login, logout, register } from '@utils/api';
+import { getAccessToken, removeTokens, saveTokens } from '@utils/local-storage';
 
 import type { TAuthResponse } from '@utils/api';
 import type { TLoginData, TRegisterData, TUser } from '@utils/types';
 
 type TUserState = {
   user: TUser | null;
+  isAuthChecked: boolean;
   isLoading: boolean;
   error: string | null;
 };
 
 const initialState: TUserState = {
   user: null,
+  isAuthChecked: false,
   isLoading: false,
   error: null,
 };
@@ -38,6 +40,19 @@ export const logoutUser = createAsyncThunk('user/logout', async () => {
   removeTokens();
 });
 
+export const checkUserAuth = createAsyncThunk('user/checkAuth', async () => {
+  if (!getAccessToken()) {
+    return null;
+  }
+
+  try {
+    return await getUser();
+  } catch (error) {
+    removeTokens();
+    throw error;
+  }
+});
+
 export const userSlice = createSlice({
   name: 'user',
   initialState,
@@ -56,6 +71,14 @@ export const userSlice = createSlice({
         state.isLoading = false;
         state.user = null;
       })
+      .addCase(checkUserAuth.fulfilled, (state, action) => {
+        state.user = action.payload;
+        state.isAuthChecked = true;
+      })
+      .addCase(checkUserAuth.rejected, (state) => {
+        state.user = null;
+        state.isAuthChecked = true;
+      })
       .addMatcher(isPending(registerUser, loginUser, logoutUser), (state) => {
         state.isLoading = true;
         state.error = null;
@@ -67,9 +90,11 @@ export const userSlice = createSlice({
   },
   selectors: {
     selectUser: (state) => state.user,
+    selectIsAuthChecked: (state) => state.isAuthChecked,
     selectUserLoading: (state) => state.isLoading,
     selectUserError: (state) => state.error,
   },
 });
 
-export const { selectUser, selectUserLoading, selectUserError } = userSlice.selectors;
+export const { selectUser, selectIsAuthChecked, selectUserLoading, selectUserError } =
+  userSlice.selectors;

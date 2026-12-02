@@ -9,6 +9,7 @@ import {
   REGISTER_URL,
   RESET_PASSWORD_URL,
   TOKEN_URL,
+  USER_URL,
 } from '@utils/constants';
 import { getAccessToken, getRefreshToken, saveTokens } from '@utils/local-storage';
 
@@ -41,6 +42,10 @@ type TTokensResponse = TServerResponse & {
 };
 
 export type TAuthResponse = TTokensResponse & {
+  user: TUser;
+};
+
+type TUserResponse = TServerResponse & {
   user: TUser;
 };
 
@@ -168,4 +173,14 @@ export const resetPassword = async (data: TResetPasswordData): Promise<void> => 
     { method: 'POST', body: JSON.stringify(data) },
     'Не удалось сбросить пароль'
   );
+};
+
+export const getUser = async (): Promise<TUser> => {
+  const responseBody = await requestWithRefresh<TUserResponse>(
+    USER_URL,
+    { method: 'GET' },
+    'Не удалось загрузить данные пользователя'
+  );
+
+  return responseBody.user;
 };
