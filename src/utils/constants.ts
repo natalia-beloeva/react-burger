@@ -4,6 +4,23 @@ export const BASE_URL = 'https://norma.ffapi.ru/api';
 
 export const INGREDIENTS_URL = `${BASE_URL}/ingredients`;
 export const ORDERS_URL = `${BASE_URL}/orders`;
+export const REGISTER_URL = `${BASE_URL}/auth/register`;
+export const LOGIN_URL = `${BASE_URL}/auth/login`;
+export const LOGOUT_URL = `${BASE_URL}/auth/logout`;
+export const TOKEN_URL = `${BASE_URL}/auth/token`;
+export const USER_URL = `${BASE_URL}/auth/user`;
+export const FORGOT_PASSWORD_URL = `${BASE_URL}/password-reset`;
+export const RESET_PASSWORD_URL = `${BASE_URL}/password-reset/reset`;
+
+export const ACCESS_TOKEN_KEY = 'accessToken';
+export const REFRESH_TOKEN_KEY = 'refreshToken';
+export const RESET_PASSWORD_FLAG_KEY = 'resetPasswordAllowed';
+
+export const JSON_HEADERS = {
+  'Content-Type': 'application/json',
+};
+
+export const JWT_EXPIRED_MESSAGE = 'jwt expired';
 
 export const INGREDIENT_CATEGORIES: { type: TIngredientType; title: string }[] = [
   { type: 'bun', title: 'Булки' },
