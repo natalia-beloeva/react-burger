@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice, isPending, isRejected } from '@reduxjs/toolkit';
 
 import { login, logout, register } from '@utils/api';
-import { removeTokens, saveTokens } from '@utils/tokens';
+import { removeTokens, saveTokens } from '@utils/local-storage';
 
 import type { TAuthResponse } from '@utils/api';
 import type { TLoginData, TRegisterData, TUser } from '@utils/types';

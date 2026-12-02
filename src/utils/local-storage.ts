@@ -1,4 +1,8 @@
-import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from '@utils/constants';
+import {
+  ACCESS_TOKEN_KEY,
+  REFRESH_TOKEN_KEY,
+  RESET_PASSWORD_FLAG_KEY,
+} from '@utils/constants';
 
 export const getAccessToken = (): string | null =>
   localStorage.getItem(ACCESS_TOKEN_KEY);
@@ -14,4 +18,15 @@ export const saveTokens = (accessToken: string, refreshToken: string): void => {
 export const removeTokens = (): void => {
   localStorage.removeItem(ACCESS_TOKEN_KEY);
   localStorage.removeItem(REFRESH_TOKEN_KEY);
+};
+
+export const setResetPasswordFlag = (): void => {
+  localStorage.setItem(RESET_PASSWORD_FLAG_KEY, 'true');
+};
+
+export const hasResetPasswordFlag = (): boolean =>
+  localStorage.getItem(RESET_PASSWORD_FLAG_KEY) === 'true';
+
+export const removeResetPasswordFlag = (): void => {
+  localStorage.removeItem(RESET_PASSWORD_FLAG_KEY);
 };

@@ -10,7 +10,7 @@ import {
   RESET_PASSWORD_URL,
   TOKEN_URL,
 } from '@utils/constants';
-import { getAccessToken, getRefreshToken, saveTokens } from '@utils/tokens';
+import { getAccessToken, getRefreshToken, saveTokens } from '@utils/local-storage';
 
 import type {
   TIngredient,
