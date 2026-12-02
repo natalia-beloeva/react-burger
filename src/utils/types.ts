@@ -22,3 +22,17 @@ export type TConstructorIngredient = TIngredient & {
 export type TOrder = {
   number: number;
 };
+
+export type TUser = {
+  email: string;
+  name: string;
+};
+
+export type TLoginData = {
+  email: string;
+  password: string;
+};
+
+export type TRegisterData = TLoginData & {
+  name: string;
+};

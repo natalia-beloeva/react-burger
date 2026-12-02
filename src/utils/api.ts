@@ -1,44 +1,78 @@
-import { INGREDIENTS_URL, ORDERS_URL } from '@utils/constants';
+import {
+  INGREDIENTS_URL,
+  LOGIN_URL,
+  LOGOUT_URL,
+  ORDERS_URL,
+  REGISTER_URL,
+} from '@utils/constants';
+import { getRefreshToken } from '@utils/tokens';
 
-import type { TIngredient, TOrder } from '@utils/types';
+import type {
+  TIngredient,
+  TLoginData,
+  TOrder,
+  TRegisterData,
+  TUser,
+} from '@utils/types';
 
-type TSuccessResponse = {
+type TServerResponse = {
   success: boolean;
+  message?: string;
 };
 
-type TIngredientsResponse = {
-  success: boolean;
+type TIngredientsResponse = TServerResponse & {
   data: TIngredient[];
 };
 
-type TOrderResponse = {
+type TOrderResponse = TServerResponse & {
   name: string;
   order: TOrder;
-  success: boolean;
 };
 
-const checkResponse = async <T extends TSuccessResponse>(
+export type TAuthResponse = TServerResponse & {
+  accessToken: string;
+  refreshToken: string;
+  user: TUser;
+};
+
+type TRequestOptions = Omit<RequestInit, 'headers'> & {
+  headers?: Record<string, string>;
+};
+
+const DEFAULT_HEADERS = {
+  'Content-Type': 'application/json',
+};
+
+const checkResponse = async <T extends TServerResponse>(
   response: Response,
   errorMessage: string
 ): Promise<T> => {
-  if (!response.ok) {
-    throw new Error(`Ошибка ${response.status}`);
-  }
+  const responseBody = (await response.json().catch(() => null)) as T | null;
 
-  const responseBody = (await response.json()) as T;
-
-  if (!responseBody.success) {
-    throw new Error(errorMessage);
+  if (!response.ok || !responseBody?.success) {
+    throw new Error(responseBody?.message ?? errorMessage);
   }
 
   return responseBody;
 };
 
-export const getIngredients = async (): Promise<TIngredient[]> => {
-  const response = await fetch(INGREDIENTS_URL);
+const request = async <T extends TServerResponse>(
+  url: string,
+  options: TRequestOptions,
+  errorMessage: string
+): Promise<T> => {
+  const response = await fetch(url, {
+    ...options,
+    headers: { ...DEFAULT_HEADERS, ...options.headers },
+  });
 
-  const responseBody = await checkResponse<TIngredientsResponse>(
-    response,
+  return checkResponse<T>(response, errorMessage);
+};
+
+export const getIngredients = async (): Promise<TIngredient[]> => {
+  const responseBody = await request<TIngredientsResponse>(
+    INGREDIENTS_URL,
+    { method: 'GET' },
     'Не удалось загрузить ингредиенты'
   );
 
@@ -46,18 +80,33 @@ export const getIngredients = async (): Promise<TIngredient[]> => {
 };
 
 export const createOrder = async (ingredientIds: string[]): Promise<TOrder> => {
-  const response = await fetch(ORDERS_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ ingredients: ingredientIds }),
-  });
-
-  const responseBody = await checkResponse<TOrderResponse>(
-    response,
+  const responseBody = await request<TOrderResponse>(
+    ORDERS_URL,
+    { method: 'POST', body: JSON.stringify({ ingredients: ingredientIds }) },
     'Не удалось создать заказ'
   );
 
   return responseBody.order;
+};
+
+export const register = (data: TRegisterData): Promise<TAuthResponse> =>
+  request<TAuthResponse>(
+    REGISTER_URL,
+    { method: 'POST', body: JSON.stringify(data) },
+    'Не удалось зарегистрироваться'
+  );
+
+export const login = (data: TLoginData): Promise<TAuthResponse> =>
+  request<TAuthResponse>(
+    LOGIN_URL,
+    { method: 'POST', body: JSON.stringify(data) },
+    'Не удалось войти'
+  );
+
+export const logout = async (): Promise<void> => {
+  await request<TServerResponse>(
+    LOGOUT_URL,
+    { method: 'POST', body: JSON.stringify({ token: getRefreshToken() }) },
+    'Не удалось выйти'
+  );
 };
