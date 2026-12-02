@@ -36,3 +36,8 @@ export type TLoginData = {
 export type TRegisterData = TLoginData & {
   name: string;
 };
+
+export type TResetPasswordData = {
+  password: string;
+  token: string;
+};

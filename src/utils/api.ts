@@ -1,4 +1,5 @@
 import {
+  FORGOT_PASSWORD_URL,
   INGREDIENTS_URL,
   JSON_HEADERS,
   JWT_EXPIRED_MESSAGE,
@@ -6,6 +7,7 @@ import {
   LOGOUT_URL,
   ORDERS_URL,
   REGISTER_URL,
+  RESET_PASSWORD_URL,
   TOKEN_URL,
 } from '@utils/constants';
 import { getAccessToken, getRefreshToken, saveTokens } from '@utils/tokens';
@@ -15,6 +17,7 @@ import type {
   TLoginData,
   TOrder,
   TRegisterData,
+  TResetPasswordData,
   TUser,
 } from '@utils/types';
 
@@ -148,5 +151,21 @@ export const logout = async (): Promise<void> => {
     LOGOUT_URL,
     { method: 'POST', body: JSON.stringify({ token: getRefreshToken() }) },
     'Не удалось выйти'
+  );
+};
+
+export const forgotPassword = async (email: string): Promise<void> => {
+  await request<TServerResponse>(
+    FORGOT_PASSWORD_URL,
+    { method: 'POST', body: JSON.stringify({ email }) },
+    'Не удалось отправить письмо для восстановления пароля'
+  );
+};
+
+export const resetPassword = async (data: TResetPasswordData): Promise<void> => {
+  await request<TServerResponse>(
+    RESET_PASSWORD_URL,
+    { method: 'POST', body: JSON.stringify(data) },
+    'Не удалось сбросить пароль'
   );
 };

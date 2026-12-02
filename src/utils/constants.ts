@@ -8,6 +8,8 @@ export const REGISTER_URL = `${BASE_URL}/auth/register`;
 export const LOGIN_URL = `${BASE_URL}/auth/login`;
 export const LOGOUT_URL = `${BASE_URL}/auth/logout`;
 export const TOKEN_URL = `${BASE_URL}/auth/token`;
+export const FORGOT_PASSWORD_URL = `${BASE_URL}/password-reset`;
+export const RESET_PASSWORD_URL = `${BASE_URL}/password-reset/reset`;
 
 export const ACCESS_TOKEN_KEY = 'accessToken';
 export const REFRESH_TOKEN_KEY = 'refreshToken';
