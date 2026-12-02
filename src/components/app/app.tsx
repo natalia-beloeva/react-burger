@@ -5,6 +5,7 @@ import { AppHeader } from '@components/app-header/app-header';
 import { IngredientDetails } from '@components/ingredient-details/ingredient-details';
 import { Modal } from '@components/modal/modal';
 import { ProfileForm } from '@components/profile-form/profile-form';
+import { ProtectedRoute } from '@components/protected-route/protected-route';
 import { FeedPage } from '@pages/feed-page/feed-page';
 import { ForgotPasswordPage } from '@pages/forgot-password-page/forgot-password-page';
 import { HomePage } from '@pages/home-page/home-page';
@@ -17,14 +18,11 @@ import { RegisterPage } from '@pages/register-page/register-page';
 import { ResetPasswordPage } from '@pages/reset-password-page/reset-password-page';
 import { useAppDispatch } from '@services/hooks';
 import { fetchIngredients } from '@services/ingredients/ingredients-slice';
+import { checkUserAuth } from '@services/user/user-slice';
 
-import type { Location } from 'react-router-dom';
+import type { TLocationState } from '@utils/types';
 
 import styles from './app.module.css';
-
-type TLocationState = {
-  background?: Location;
-} | null;
 
 export const App = (): React.JSX.Element => {
   const dispatch = useAppDispatch();
@@ -35,6 +33,7 @@ export const App = (): React.JSX.Element => {
 
   useEffect(() => {
     void dispatch(fetchIngredients());
+    void dispatch(checkUserAuth());
   }, [dispatch]);
 
   const handleModalClose = useCallback(() => {
@@ -48,11 +47,46 @@ export const App = (): React.JSX.Element => {
       <Routes location={background ?? location}>
         <Route path="/" element={<HomePage />} />
         <Route path="/ingredients/:id" element={<IngredientPage />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-        <Route path="/reset-password" element={<ResetPasswordPage />} />
-        <Route path="/profile" element={<ProfilePage />}>
+        <Route
+          path="/register"
+          element={
+            <ProtectedRoute onlyUnAuth>
+              <RegisterPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/login"
+          element={
+            <ProtectedRoute onlyUnAuth>
+              <LoginPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/forgot-password"
+          element={
+            <ProtectedRoute onlyUnAuth>
+              <ForgotPasswordPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/reset-password"
+          element={
+            <ProtectedRoute onlyUnAuth>
+              <ResetPasswordPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <ProfilePage />
+            </ProtectedRoute>
+          }
+        >
           <Route index element={<ProfileForm />} />
           <Route path="orders" element={<ProfileOrderPage />} />
         </Route>

@@ -1,3 +1,5 @@
+import type { Location } from 'react-router-dom';
+
 export type TIngredientType = 'bun' | 'sauce' | 'main';
 
 export type TIngredient = {
@@ -41,3 +43,8 @@ export type TResetPasswordData = {
   password: string;
   token: string;
 };
+
+export type TLocationState = {
+  background?: Location;
+  from?: Location;
+} | null;
