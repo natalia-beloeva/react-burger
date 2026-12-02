@@ -28,6 +28,7 @@ export const AppHeader = (): React.JSX.Element => {
             <BurgerIcon type={isConstructorActive ? 'primary' : 'secondary'} />
             <p className="text text_type_main-default ml-2">Конструктор</p>
           </NavLink>
+
           <NavLink to="/feed" className={(state) => `${getLinkClassName(state)} ml-10`}>
             {({ isActive }) => (
               <>
@@ -37,9 +38,11 @@ export const AppHeader = (): React.JSX.Element => {
             )}
           </NavLink>
         </div>
+
         <Link to="/" className={styles.logo}>
           <Logo />
         </Link>
+
         <div className={styles.link_position_last}>
           <NavLink to="/profile" className={getLinkClassName}>
             {({ isActive }) => (
