@@ -30,6 +30,10 @@ export type TUser = {
   name: string;
 };
 
+export type TUserUpdateData = TUser & {
+  password: string;
+};
+
 export type TLoginData = {
   email: string;
   password: string;

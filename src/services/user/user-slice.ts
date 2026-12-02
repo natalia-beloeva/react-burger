@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, isPending, isRejected } from '@reduxjs/toolkit';
 
-import { getUser, login, logout, register } from '@utils/api';
+import { getUser, login, logout, register, updateUser } from '@utils/api';
 import { getAccessToken, removeTokens, saveTokens } from '@utils/local-storage';
 
 import type { TAuthResponse } from '@utils/api';
@@ -40,6 +40,8 @@ export const logoutUser = createAsyncThunk('user/logout', async () => {
   removeTokens();
 });
 
+export const updateUserData = createAsyncThunk('user/update', updateUser);
+
 export const checkUserAuth = createAsyncThunk('user/checkAuth', async () => {
   if (!getAccessToken()) {
     return null;
@@ -71,6 +73,10 @@ export const userSlice = createSlice({
         state.isLoading = false;
         state.user = null;
       })
+      .addCase(updateUserData.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.user = action.payload;
+      })
       .addCase(checkUserAuth.fulfilled, (state, action) => {
         state.user = action.payload;
         state.isAuthChecked = true;
@@ -79,14 +85,20 @@ export const userSlice = createSlice({
         state.user = null;
         state.isAuthChecked = true;
       })
-      .addMatcher(isPending(registerUser, loginUser, logoutUser), (state) => {
-        state.isLoading = true;
-        state.error = null;
-      })
-      .addMatcher(isRejected(registerUser, loginUser, logoutUser), (state, action) => {
-        state.isLoading = false;
-        state.error = action.error.message ?? 'Ошибка авторизации';
-      });
+      .addMatcher(
+        isPending(registerUser, loginUser, logoutUser, updateUserData),
+        (state) => {
+          state.isLoading = true;
+          state.error = null;
+        }
+      )
+      .addMatcher(
+        isRejected(registerUser, loginUser, logoutUser, updateUserData),
+        (state, action) => {
+          state.isLoading = false;
+          state.error = action.error.message ?? 'Ошибка авторизации';
+        }
+      );
   },
   selectors: {
     selectUser: (state) => state.user,

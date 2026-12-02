@@ -20,6 +20,7 @@ import type {
   TRegisterData,
   TResetPasswordData,
   TUser,
+  TUserUpdateData,
 } from '@utils/types';
 
 type TServerResponse = {
@@ -180,6 +181,16 @@ export const getUser = async (): Promise<TUser> => {
     USER_URL,
     { method: 'GET' },
     'Не удалось загрузить данные пользователя'
+  );
+
+  return responseBody.user;
+};
+
+export const updateUser = async (data: TUserUpdateData): Promise<TUser> => {
+  const responseBody = await requestWithRefresh<TUserResponse>(
+    USER_URL,
+    { method: 'PATCH', body: JSON.stringify(data) },
+    'Не удалось обновить данные пользователя'
   );
 
   return responseBody.user;
