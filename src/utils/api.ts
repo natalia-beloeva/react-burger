@@ -1,11 +1,14 @@
 import {
+  DEFAULT_HEADERS,
   INGREDIENTS_URL,
+  JWT_EXPIRED_MESSAGE,
   LOGIN_URL,
   LOGOUT_URL,
   ORDERS_URL,
   REGISTER_URL,
+  TOKEN_URL,
 } from '@utils/constants';
-import { getRefreshToken } from '@utils/tokens';
+import { getAccessToken, getRefreshToken, saveTokens } from '@utils/tokens';
 
 import type {
   TIngredient,
@@ -29,18 +32,17 @@ type TOrderResponse = TServerResponse & {
   order: TOrder;
 };
 
-export type TAuthResponse = TServerResponse & {
+type TTokensResponse = TServerResponse & {
   accessToken: string;
   refreshToken: string;
+};
+
+export type TAuthResponse = TTokensResponse & {
   user: TUser;
 };
 
 type TRequestOptions = Omit<RequestInit, 'headers'> & {
   headers?: Record<string, string>;
-};
-
-const DEFAULT_HEADERS = {
-  'Content-Type': 'application/json',
 };
 
 const checkResponse = async <T extends TServerResponse>(
@@ -69,6 +71,44 @@ const request = async <T extends TServerResponse>(
   return checkResponse<T>(response, errorMessage);
 };
 
+const refreshTokens = async (): Promise<void> => {
+  const responseBody = await request<TTokensResponse>(
+    TOKEN_URL,
+    { method: 'POST', body: JSON.stringify({ token: getRefreshToken() }) },
+    'Не удалось обновить токен'
+  );
+
+  saveTokens(responseBody.accessToken, responseBody.refreshToken);
+};
+
+const requestWithRefresh = async <T extends TServerResponse>(
+  url: string,
+  options: TRequestOptions,
+  errorMessage: string
+): Promise<T> => {
+  const sendRequest = (): Promise<T> =>
+    request<T>(
+      url,
+      {
+        ...options,
+        headers: { ...options.headers, authorization: getAccessToken() ?? '' },
+      },
+      errorMessage
+    );
+
+  try {
+    return await sendRequest();
+  } catch (error) {
+    if (!(error instanceof Error) || error.message !== JWT_EXPIRED_MESSAGE) {
+      throw error;
+    }
+
+    await refreshTokens();
+
+    return sendRequest();
+  }
+};
+
 export const getIngredients = async (): Promise<TIngredient[]> => {
   const responseBody = await request<TIngredientsResponse>(
     INGREDIENTS_URL,
@@ -80,7 +120,7 @@ export const getIngredients = async (): Promise<TIngredient[]> => {
 };
 
 export const createOrder = async (ingredientIds: string[]): Promise<TOrder> => {
-  const responseBody = await request<TOrderResponse>(
+  const responseBody = await requestWithRefresh<TOrderResponse>(
     ORDERS_URL,
     { method: 'POST', body: JSON.stringify({ ingredients: ingredientIds }) },
     'Не удалось создать заказ'
