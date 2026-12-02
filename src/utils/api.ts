@@ -1,6 +1,6 @@
 import {
-  DEFAULT_HEADERS,
   INGREDIENTS_URL,
+  JSON_HEADERS,
   JWT_EXPIRED_MESSAGE,
   LOGIN_URL,
   LOGOUT_URL,
@@ -65,7 +65,7 @@ const request = async <T extends TServerResponse>(
 ): Promise<T> => {
   const response = await fetch(url, {
     ...options,
-    headers: { ...DEFAULT_HEADERS, ...options.headers },
+    headers: { ...(options.body ? JSON_HEADERS : {}), ...options.headers },
   });
 
   return checkResponse<T>(response, errorMessage);

@@ -1,12 +1,20 @@
 import { NavLink, Outlet, useMatch } from 'react-router-dom';
 
+import { useAppDispatch } from '@services/hooks';
+import { logoutUser } from '@services/user/user-slice';
+
 import styles from './profile-page.module.css';
 
 const getLinkClassName = ({ isActive }: { isActive: boolean }): string =>
   `${styles.link} ${isActive ? styles.link_active : ''} text text_type_main-medium`;
 
 export const ProfilePage = (): React.JSX.Element => {
+  const dispatch = useAppDispatch();
   const isOrdersPage = useMatch('/profile/orders');
+
+  const handleLogout = (): void => {
+    void dispatch(logoutUser());
+  };
 
   return (
     <main className={`${styles.page} pt-30`}>
@@ -27,6 +35,7 @@ export const ProfilePage = (): React.JSX.Element => {
               <button
                 type="button"
                 className={`${styles.link} ${styles.button} text text_type_main-medium`}
+                onClick={handleLogout}
               >
                 Выход
               </button>

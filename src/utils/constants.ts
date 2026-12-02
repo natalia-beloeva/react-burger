@@ -12,7 +12,7 @@ export const TOKEN_URL = `${BASE_URL}/auth/token`;
 export const ACCESS_TOKEN_KEY = 'accessToken';
 export const REFRESH_TOKEN_KEY = 'refreshToken';
 
-export const DEFAULT_HEADERS = {
+export const JSON_HEADERS = {
   'Content-Type': 'application/json',
 };
 
