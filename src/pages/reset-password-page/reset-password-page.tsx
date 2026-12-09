@@ -11,14 +11,19 @@ export const ResetPasswordPage = (): React.JSX.Element => {
 
   const [password, setPassword] = useState('');
   const [token, setToken] = useState('');
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (): Promise<void> => {
+    setError(null);
+
     try {
       await resetPassword({ password, token });
       removeResetPasswordFlag();
       void navigate('/login');
-    } catch {
-      return;
+    } catch (requestError) {
+      if (requestError instanceof Error) {
+        setError(requestError.message);
+      }
     }
   };
 
@@ -31,6 +36,7 @@ export const ResetPasswordPage = (): React.JSX.Element => {
       title="Восстановление пароля"
       submitText="Сохранить"
       links={[{ text: 'Вспомнили пароль?', linkText: 'Войти', to: '/login' }]}
+      error={error}
       onSubmit={() => void handleSubmit()}
     >
       <PasswordInput

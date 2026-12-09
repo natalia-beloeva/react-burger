@@ -58,7 +58,11 @@ export const checkUserAuth = createAsyncThunk('user/checkAuth', async () => {
 export const userSlice = createSlice({
   name: 'user',
   initialState,
-  reducers: {},
+  reducers: {
+    clearUserError: (state) => {
+      state.error = null;
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(registerUser.fulfilled, (state, action) => {
@@ -108,5 +112,6 @@ export const userSlice = createSlice({
   },
 });
 
+export const { clearUserError } = userSlice.actions;
 export const { selectUser, selectIsAuthChecked, selectUserLoading, selectUserError } =
   userSlice.selectors;

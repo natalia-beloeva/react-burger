@@ -1,15 +1,23 @@
 import { EmailInput, PasswordInput } from '@krgaa/react-developer-burger-ui-components';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { AuthForm } from '@components/auth-form/auth-form';
-import { useAppDispatch } from '@services/hooks';
-import { loginUser } from '@services/user/user-slice';
+import { useAppDispatch, useAppSelector } from '@services/hooks';
+import { clearUserError, loginUser, selectUserError } from '@services/user/user-slice';
 
 export const LoginPage = (): React.JSX.Element => {
   const dispatch = useAppDispatch();
 
+  const error = useAppSelector(selectUserError);
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+
+  useEffect(() => {
+    return (): void => {
+      dispatch(clearUserError());
+    };
+  }, [dispatch]);
 
   const handleSubmit = (): void => {
     void dispatch(loginUser({ email, password }));
@@ -31,6 +39,7 @@ export const LoginPage = (): React.JSX.Element => {
           to: '/forgot-password',
         },
       ]}
+      error={error}
       onSubmit={handleSubmit}
     >
       <EmailInput

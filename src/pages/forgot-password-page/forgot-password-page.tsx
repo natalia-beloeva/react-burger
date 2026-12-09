@@ -10,14 +10,19 @@ export const ForgotPasswordPage = (): React.JSX.Element => {
   const navigate = useNavigate();
 
   const [email, setEmail] = useState('');
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (): Promise<void> => {
+    setError(null);
+
     try {
       await forgotPassword(email);
       setResetPasswordFlag();
       void navigate('/reset-password');
-    } catch {
-      return;
+    } catch (requestError) {
+      if (requestError instanceof Error) {
+        setError(requestError.message);
+      }
     }
   };
 
@@ -26,6 +31,7 @@ export const ForgotPasswordPage = (): React.JSX.Element => {
       title="Восстановление пароля"
       submitText="Восстановить"
       links={[{ text: 'Вспомнили пароль?', linkText: 'Войти', to: '/login' }]}
+      error={error}
       onSubmit={() => void handleSubmit()}
     >
       <EmailInput

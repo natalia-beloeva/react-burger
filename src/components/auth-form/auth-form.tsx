@@ -13,6 +13,7 @@ type TAuthFormProps = {
   title: string;
   submitText: string;
   links: TAuthFormLink[];
+  error?: string | null;
   onSubmit?: () => void;
   children: React.ReactNode;
 };
@@ -21,6 +22,7 @@ export const AuthForm = ({
   title,
   submitText,
   links,
+  error,
   onSubmit,
   children,
 }: TAuthFormProps): React.JSX.Element => {
@@ -35,6 +37,10 @@ export const AuthForm = ({
         <h1 className="text text_type_main-medium">{title}</h1>
 
         {children}
+
+        {error && (
+          <p className="text text_type_main-default text_color_error">{error}</p>
+        )}
 
         <Button type="primary" size="medium" htmlType="submit">
           {submitText}
