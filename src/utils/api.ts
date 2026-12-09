@@ -1,8 +1,8 @@
 import {
+  AUTH_ERROR_STATUSES,
   FORGOT_PASSWORD_URL,
   INGREDIENTS_URL,
   JSON_HEADERS,
-  JWT_EXPIRED_MESSAGE,
   LOGIN_URL,
   LOGOUT_URL,
   ORDERS_URL,
@@ -12,6 +12,7 @@ import {
   USER_URL,
 } from '@utils/constants';
 import { getAccessToken, getRefreshToken, saveTokens } from '@utils/local-storage';
+import { ServerError } from '@utils/server-error';
 
 import type {
   TIngredient,
@@ -61,7 +62,7 @@ const checkResponse = async <T extends TServerResponse>(
   const responseBody = (await response.json().catch(() => null)) as T | null;
 
   if (!response.ok || !responseBody?.success) {
-    throw new Error(responseBody?.message ?? errorMessage);
+    throw new ServerError(responseBody?.message ?? errorMessage, response.status);
   }
 
   return responseBody;
@@ -108,7 +109,10 @@ const requestWithRefresh = async <T extends TServerResponse>(
   try {
     return await sendRequest();
   } catch (error) {
-    if (!(error instanceof Error) || error.message !== JWT_EXPIRED_MESSAGE) {
+    const isAuthError =
+      error instanceof ServerError && AUTH_ERROR_STATUSES.includes(error.status);
+
+    if (!isAuthError || !getRefreshToken()) {
       throw error;
     }
 

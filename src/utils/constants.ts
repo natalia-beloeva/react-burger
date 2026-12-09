@@ -20,7 +20,7 @@ export const JSON_HEADERS = {
   'Content-Type': 'application/json',
 };
 
-export const JWT_EXPIRED_MESSAGE = 'jwt expired';
+export const AUTH_ERROR_STATUSES = [401, 403];
 
 export const INGREDIENT_CATEGORIES: { type: TIngredientType; title: string }[] = [
   { type: 'bun', title: 'Булки' },
