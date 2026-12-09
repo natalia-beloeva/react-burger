@@ -1,5 +1,6 @@
 import { Button, CurrencyIcon } from '@krgaa/react-developer-burger-ui-components';
 import { useCallback } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import { OrderDetails } from '@components/burger-constructor/components/order-summary/components/order-details/order-details';
 import { ErrorMessage } from '@components/error-message/error-message';
@@ -16,11 +17,16 @@ import {
   selectOrderError,
   selectOrderLoading,
 } from '@services/order/order-slice';
+import { selectUser } from '@services/user/user-slice';
 
 import styles from './order-summary.module.css';
 
 export const OrderSummary = (): React.JSX.Element => {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const user = useAppSelector(selectUser);
 
   const totalPrice = useAppSelector(selectTotalPrice);
   const ingredientIds = useAppSelector(selectOrderIngredientIds);
@@ -30,8 +36,13 @@ export const OrderSummary = (): React.JSX.Element => {
   const error = useAppSelector(selectOrderError);
 
   const handleOrderClick = useCallback(() => {
+    if (!user) {
+      void navigate('/login', { state: { from: location } });
+      return;
+    }
+
     void dispatch(placeOrder(ingredientIds));
-  }, [dispatch, ingredientIds]);
+  }, [user, navigate, location, dispatch, ingredientIds]);
 
   const handleOrderModalClose = useCallback(() => dispatch(clearOrder()), [dispatch]);
 
