@@ -3,21 +3,22 @@ import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 
 import { AuthForm } from '@components/auth-form/auth-form';
+import { useForm } from '@hooks/use-form';
 import { resetPassword } from '@utils/api';
 import { hasResetPasswordFlag, removeResetPasswordFlag } from '@utils/local-storage';
 
 export const ResetPasswordPage = (): React.JSX.Element => {
   const navigate = useNavigate();
 
-  const [password, setPassword] = useState('');
-  const [token, setToken] = useState('');
+  const { values, handleChange } = useForm({ password: '', token: '' });
+
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (): Promise<void> => {
     setError(null);
 
     try {
-      await resetPassword({ password, token });
+      await resetPassword(values);
       removeResetPasswordFlag();
       void navigate('/login');
     } catch (requestError) {
@@ -42,16 +43,16 @@ export const ResetPasswordPage = (): React.JSX.Element => {
       <PasswordInput
         placeholder="Введите новый пароль"
         name="password"
-        value={password}
-        onChange={(event) => setPassword(event.target.value)}
+        value={values.password}
+        onChange={handleChange}
       />
 
       <Input
         type="text"
         placeholder="Введите код из письма"
         name="token"
-        value={token}
-        onChange={(event) => setToken(event.target.value)}
+        value={values.token}
+        onChange={handleChange}
       />
     </AuthForm>
   );

@@ -3,9 +3,11 @@ import { NavLink, Outlet, useMatch } from 'react-router-dom';
 import { useAppDispatch } from '@services/hooks';
 import { logoutUser } from '@services/user/user-slice';
 
+import type { NavLinkRenderProps } from 'react-router-dom';
+
 import styles from './profile-page.module.css';
 
-const getLinkClassName = ({ isActive }: { isActive: boolean }): string =>
+const getLinkClassName = ({ isActive }: Pick<NavLinkRenderProps, 'isActive'>): string =>
   `${styles.link} ${isActive ? styles.link_active : ''} text text_type_main-medium`;
 
 export const ProfilePage = (): React.JSX.Element => {
