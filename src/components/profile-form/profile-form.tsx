@@ -4,8 +4,8 @@ import {
   Input,
   PasswordInput,
 } from '@krgaa/react-developer-burger-ui-components';
-import { useState } from 'react';
 
+import { useForm } from '@hooks/use-form';
 import { useAppDispatch, useAppSelector } from '@services/hooks';
 import {
   selectUser,
@@ -20,17 +20,21 @@ export const ProfileForm = (): React.JSX.Element => {
   const user = useAppSelector(selectUser);
   const isLoading = useAppSelector(selectUserLoading);
 
-  const [name, setName] = useState(user?.name ?? '');
-  const [email, setEmail] = useState(user?.email ?? '');
-  const [password, setPassword] = useState('');
+  const initialValues = {
+    name: user?.name ?? '',
+    email: user?.email ?? '',
+    password: '',
+  };
+
+  const { values, handleChange, setValues } = useForm(initialValues);
 
   const isChanged =
-    name !== (user?.name ?? '') || email !== (user?.email ?? '') || password !== '';
+    values.name !== initialValues.name ||
+    values.email !== initialValues.email ||
+    values.password !== initialValues.password;
 
   const handleCancel = (): void => {
-    setName(user?.name ?? '');
-    setEmail(user?.email ?? '');
-    setPassword('');
+    setValues(initialValues);
   };
 
   const handleSubmit = async (
@@ -39,13 +43,9 @@ export const ProfileForm = (): React.JSX.Element => {
     event.preventDefault();
 
     try {
-      const updatedUser = await dispatch(
-        updateUserData({ name, email, password })
-      ).unwrap();
+      const updatedUser = await dispatch(updateUserData(values)).unwrap();
 
-      setName(updatedUser.name);
-      setEmail(updatedUser.email);
-      setPassword('');
+      setValues({ name: updatedUser.name, email: updatedUser.email, password: '' });
     } catch {
       return;
     }
@@ -58,24 +58,24 @@ export const ProfileForm = (): React.JSX.Element => {
         placeholder="Имя"
         name="name"
         icon="EditIcon"
-        value={name}
-        onChange={(event) => setName(event.target.value)}
+        value={values.name}
+        onChange={handleChange}
       />
 
       <EmailInput
         placeholder="Логин"
         name="email"
         isIcon={true}
-        value={email}
-        onChange={(event) => setEmail(event.target.value)}
+        value={values.email}
+        onChange={handleChange}
       />
 
       <PasswordInput
         placeholder="Пароль"
         name="password"
         icon="EditIcon"
-        value={password}
-        onChange={(event) => setPassword(event.target.value)}
+        value={values.password}
+        onChange={handleChange}
       />
 
       {isChanged && (

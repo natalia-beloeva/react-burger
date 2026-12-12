@@ -1,6 +1,6 @@
 import type { TIngredientType } from '@utils/types';
 
-export const BASE_URL = 'https://norma.ffapi.ru/api';
+export const BASE_URL = 'https://new-stellarburgers.education-services.ru/api';
 
 export const INGREDIENTS_URL = `${BASE_URL}/ingredients`;
 export const ORDERS_URL = `${BASE_URL}/orders`;

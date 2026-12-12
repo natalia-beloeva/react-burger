@@ -3,9 +3,10 @@ import {
   Input,
   PasswordInput,
 } from '@krgaa/react-developer-burger-ui-components';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
 import { AuthForm } from '@components/auth-form/auth-form';
+import { useForm } from '@hooks/use-form';
 import { useAppDispatch, useAppSelector } from '@services/hooks';
 import {
   clearUserError,
@@ -18,9 +19,7 @@ export const RegisterPage = (): React.JSX.Element => {
 
   const error = useAppSelector(selectUserError);
 
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const { values, handleChange } = useForm({ name: '', email: '', password: '' });
 
   useEffect(() => {
     return (): void => {
@@ -29,7 +28,7 @@ export const RegisterPage = (): React.JSX.Element => {
   }, [dispatch]);
 
   const handleSubmit = (): void => {
-    void dispatch(registerUser({ email, password, name }));
+    void dispatch(registerUser(values));
   };
 
   return (
@@ -44,22 +43,22 @@ export const RegisterPage = (): React.JSX.Element => {
         type="text"
         placeholder="Имя"
         name="name"
-        value={name}
-        onChange={(event) => setName(event.target.value)}
+        value={values.name}
+        onChange={handleChange}
       />
 
       <EmailInput
         placeholder="E-mail"
         name="email"
-        value={email}
-        onChange={(event) => setEmail(event.target.value)}
+        value={values.email}
+        onChange={handleChange}
       />
 
       <PasswordInput
         placeholder="Пароль"
         name="password"
-        value={password}
-        onChange={(event) => setPassword(event.target.value)}
+        value={values.password}
+        onChange={handleChange}
       />
     </AuthForm>
   );
