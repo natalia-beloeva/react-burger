@@ -30,18 +30,13 @@ export type TUser = {
   name: string;
 };
 
-export type TUserUpdateData = TUser & {
+export type TRegisterData = TUser & {
   password: string;
 };
 
-export type TLoginData = {
-  email: string;
-  password: string;
-};
+export type TUserUpdateData = TRegisterData;
 
-export type TRegisterData = TLoginData & {
-  name: string;
-};
+export type TLoginData = Omit<TRegisterData, 'name'>;
 
 export type TResetPasswordData = {
   password: string;

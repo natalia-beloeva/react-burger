@@ -6,9 +6,11 @@ import {
 } from '@krgaa/react-developer-burger-ui-components';
 import { Link, NavLink, useMatch } from 'react-router-dom';
 
+import type { NavLinkRenderProps } from 'react-router-dom';
+
 import styles from './app-header.module.css';
 
-const getLinkClassName = ({ isActive }: { isActive: boolean }): string =>
+const getLinkClassName = ({ isActive }: Pick<NavLinkRenderProps, 'isActive'>): string =>
   `${styles.link} ${isActive ? styles.link_active : ''}`;
 
 export const AppHeader = (): React.JSX.Element => {
