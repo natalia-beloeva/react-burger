@@ -2,10 +2,10 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
 import { createOrder } from '@utils/api';
 
-import type { TOrder } from '@utils/types';
+import type { TCreatedOrder } from '@utils/types';
 
 type TOrderState = {
-  item: TOrder | null;
+  item: TCreatedOrder | null;
   isLoading: boolean;
   error: string | null;
 };

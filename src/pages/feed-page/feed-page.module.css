@@ -1,6 +1,20 @@
 .page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   width: 1240px;
+  min-height: 0;
   margin: 0 auto;
-  padding-right: 20px;
-  padding-left: 20px;
+  padding-bottom: 40px;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  gap: 60px;
+  min-height: 0;
+}
+
+.orders {
+  width: 600px;
 }

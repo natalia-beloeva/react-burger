@@ -15,6 +15,7 @@ import { getAccessToken, getRefreshToken, saveTokens } from '@utils/local-storag
 import { ServerError } from '@utils/server-error';
 
 import type {
+  TCreatedOrder,
   TIngredient,
   TLoginData,
   TOrder,
@@ -33,8 +34,12 @@ type TIngredientsResponse = TServerResponse & {
   data: TIngredient[];
 };
 
-type TOrderResponse = TServerResponse & {
+type TCreateOrderResponse = TServerResponse & {
   name: string;
+  order: TCreatedOrder;
+};
+
+type TOrderResponse = TServerResponse & {
   order: TOrder;
 };
 
@@ -132,11 +137,21 @@ export const getIngredients = async (): Promise<TIngredient[]> => {
   return responseBody.data;
 };
 
-export const createOrder = async (ingredientIds: string[]): Promise<TOrder> => {
-  const responseBody = await requestWithRefresh<TOrderResponse>(
+export const createOrder = async (ingredientIds: string[]): Promise<TCreatedOrder> => {
+  const responseBody = await requestWithRefresh<TCreateOrderResponse>(
     ORDERS_URL,
     { method: 'POST', body: JSON.stringify({ ingredients: ingredientIds }) },
     'Не удалось создать заказ'
+  );
+
+  return responseBody.order;
+};
+
+export const getOrder = async (orderId: string): Promise<TOrder> => {
+  const responseBody = await request<TOrderResponse>(
+    `${ORDERS_URL}/${orderId}`,
+    { method: 'GET' },
+    'Не удалось загрузить заказ'
   );
 
   return responseBody.order;

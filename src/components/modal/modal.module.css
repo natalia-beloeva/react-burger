@@ -15,15 +15,15 @@
   transform: translate(-50%, -50%);
 }
 
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+.title {
+  padding-right: 40px;
 }
 
 .close {
+  position: absolute;
+  top: 40px;
+  right: 40px;
   display: flex;
-  margin-left: auto;
   padding: 0;
   background: none;
   border: none;

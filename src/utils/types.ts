@@ -21,8 +21,24 @@ export type TConstructorIngredient = TIngredient & {
   key: string;
 };
 
+export type TOrderStatus = 'created' | 'pending' | 'done';
+
 export type TOrder = {
+  _id: string;
   number: number;
+  name: string;
+  status: TOrderStatus;
+  ingredients: string[];
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type TCreatedOrder = Pick<TOrder, 'number'>;
+
+export type TOrdersFeed = {
+  orders: TOrder[];
+  total: number;
+  totalToday: number;
 };
 
 export type TUser = {

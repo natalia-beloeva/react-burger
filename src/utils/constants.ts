@@ -1,4 +1,4 @@
-import type { TIngredientType } from '@utils/types';
+import type { TIngredientType, TOrderStatus } from '@utils/types';
 
 export const BASE_URL = 'https://new-stellarburgers.education-services.ru/api';
 
@@ -30,3 +30,13 @@ export const INGREDIENT_CATEGORIES: { type: TIngredientType; title: string }[] =
 
 export const INGREDIENT_DND_TYPE = 'ingredient';
 export const CONSTRUCTOR_INGREDIENT_DND_TYPE = 'constructor-ingredient';
+
+export const ORDER_STATUS_NAMES: Record<TOrderStatus, string> = {
+  created: 'Создан',
+  pending: 'Готовится',
+  done: 'Выполнен',
+};
+
+export const ORDER_NUMBER_LENGTH = 6;
+export const ORDER_CARD_INGREDIENTS_LIMIT = 6;
+export const FEED_STATS_ORDERS_LIMIT = 10;

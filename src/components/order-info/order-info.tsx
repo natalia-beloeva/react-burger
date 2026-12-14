@@ -1,0 +1,58 @@
+import { Preloader } from '@krgaa/react-developer-burger-ui-components';
+import { useEffect } from 'react';
+import { useParams } from 'react-router-dom';
+
+import { ErrorMessage } from '@components/error-message/error-message';
+import { OrderInfoContent } from '@components/order-info/components/order-info-content/order-info-content';
+import { useAppDispatch, useAppSelector } from '@services/hooks';
+import { selectIngredientsLoading } from '@services/ingredients/ingredients-slice';
+import {
+  clearOrderInfo,
+  fetchOrder,
+  selectOrderInfo,
+  selectOrderInfoError,
+} from '@services/order-info/order-info-slice';
+import { MOCK_FEED, MOCK_PROFILE_ORDERS } from '@utils/mock-orders';
+
+const MOCK_ORDERS = [...MOCK_FEED.orders, ...MOCK_PROFILE_ORDERS];
+
+type TOrderInfoProps = {
+  isNumberCentered?: boolean;
+};
+
+export const OrderInfo = ({
+  isNumberCentered = false,
+}: TOrderInfoProps): React.JSX.Element => {
+  const dispatch = useAppDispatch();
+  const { id } = useParams();
+
+  const isIngredientsLoading = useAppSelector(selectIngredientsLoading);
+  const fetchedOrder = useAppSelector(selectOrderInfo);
+  const error = useAppSelector(selectOrderInfoError);
+
+  const orderFromList = MOCK_ORDERS.find((order) => order._id === id);
+  const isOrderInList = orderFromList !== undefined;
+  const order = orderFromList ?? (fetchedOrder?._id === id ? fetchedOrder : null);
+
+  useEffect(() => {
+    if (!id || isOrderInList) {
+      return;
+    }
+
+    void dispatch(fetchOrder(id));
+
+    return (): void => {
+      dispatch(clearOrderInfo());
+    };
+  }, [dispatch, id, isOrderInList]);
+
+  if (error) {
+    return <ErrorMessage title="Не удалось загрузить заказ" details={error} />;
+  }
+
+  if (!order || isIngredientsLoading) {
+    return <Preloader />;
+  }
+
+  return <OrderInfoContent order={order} isNumberCentered={isNumberCentered} />;
+};

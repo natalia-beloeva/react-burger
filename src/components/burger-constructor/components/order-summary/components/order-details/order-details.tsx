@@ -1,11 +1,11 @@
 import doneIcon from '@/assets/images/done.svg';
 
-import type { TOrder } from '@utils/types';
+import type { TCreatedOrder } from '@utils/types';
 
 import styles from './order-details.module.css';
 
 type TOrderDetailsProps = {
-  order: TOrder;
+  order: TCreatedOrder;
 };
 
 export const OrderDetails = ({ order }: TOrderDetailsProps): React.JSX.Element => {

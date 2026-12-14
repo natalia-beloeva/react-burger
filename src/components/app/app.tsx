@@ -4,6 +4,7 @@ import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { AppHeader } from '@components/app-header/app-header';
 import { IngredientDetails } from '@components/ingredient-details/ingredient-details';
 import { Modal } from '@components/modal/modal';
+import { OrderInfo } from '@components/order-info/order-info';
 import { ProfileForm } from '@components/profile-form/profile-form';
 import { ProtectedRoute } from '@components/protected-route/protected-route';
 import { FeedPage } from '@pages/feed-page/feed-page';
@@ -12,7 +13,8 @@ import { HomePage } from '@pages/home-page/home-page';
 import { IngredientPage } from '@pages/ingredient-page/ingredient-page';
 import { LoginPage } from '@pages/login-page/login-page';
 import { NotFoundPage } from '@pages/not-found-page/not-found-page';
-import { ProfileOrderPage } from '@pages/profile-order-page/profile-order-page';
+import { OrderPage } from '@pages/order-page/order-page';
+import { ProfileOrdersPage } from '@pages/profile-orders-page/profile-orders-page';
 import { ProfilePage } from '@pages/profile-page/profile-page';
 import { RegisterPage } from '@pages/register-page/register-page';
 import { ResetPasswordPage } from '@pages/reset-password-page/reset-password-page';
@@ -88,9 +90,18 @@ export const App = (): React.JSX.Element => {
           }
         >
           <Route index element={<ProfileForm />} />
-          <Route path="orders" element={<ProfileOrderPage />} />
+          <Route path="orders" element={<ProfileOrdersPage />} />
         </Route>
+        <Route
+          path="/profile/orders/:id"
+          element={
+            <ProtectedRoute>
+              <OrderPage />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/feed" element={<FeedPage />} />
+        <Route path="/feed/:id" element={<OrderPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
 
@@ -102,6 +113,24 @@ export const App = (): React.JSX.Element => {
               <Modal title="Детали ингредиента" onClose={handleModalClose}>
                 <IngredientDetails />
               </Modal>
+            }
+          />
+          <Route
+            path="/feed/:id"
+            element={
+              <Modal onClose={handleModalClose}>
+                <OrderInfo />
+              </Modal>
+            }
+          />
+          <Route
+            path="/profile/orders/:id"
+            element={
+              <ProtectedRoute>
+                <Modal onClose={handleModalClose}>
+                  <OrderInfo />
+                </Modal>
+              </ProtectedRoute>
             }
           />
         </Routes>

@@ -33,7 +33,7 @@ const IngredientCardComponent = ({
 
   drag(cardRef);
 
-  const handleKeyDown = (event: React.KeyboardEvent): void => {
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>): void => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       onClick(ingredient);
