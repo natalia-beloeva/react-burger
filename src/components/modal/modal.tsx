@@ -33,18 +33,18 @@ export const Modal = ({ title, onClose, children }: TModalProps): React.JSX.Elem
     <>
       <ModalOverlay onClose={onClose} />
       <div className={styles.modal}>
-        <div className={styles.header}>
-          {title && <h2 className="text text_type_main-large">{title}</h2>}
+        {title && (
+          <h2 className={`${styles.title} text text_type_main-large`}>{title}</h2>
+        )}
 
-          <button
-            type="button"
-            className={styles.close}
-            aria-label="Закрыть модальное окно"
-            onClick={onClose}
-          >
-            <CloseIcon type="primary" aria-hidden={true} />
-          </button>
-        </div>
+        <button
+          type="button"
+          className={styles.close}
+          aria-label="Закрыть модальное окно"
+          onClick={onClose}
+        >
+          <CloseIcon type="primary" aria-hidden={true} />
+        </button>
 
         {children}
       </div>

@@ -1,0 +1,39 @@
+.card {
+  display: block;
+  color: var(--text-primary-color);
+  text-decoration: none;
+  background-color: var(--background);
+  border-radius: var(--common-border-radius-s);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.ingredients {
+  display: flex;
+}
+
+.ingredient {
+  position: relative;
+}
+
+.ingredient + .ingredient {
+  margin-left: -16px;
+}
+
+.price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}

@@ -21,9 +21,29 @@ export type TConstructorIngredient = TIngredient & {
   key: string;
 };
 
+export type TOrderStatus = 'created' | 'pending' | 'done';
+
 export type TOrder = {
+  _id: string;
   number: number;
+  name: string;
+  status: TOrderStatus;
+  ingredients: string[];
+  createdAt: string;
+  updatedAt: string;
 };
+
+export type TCreatedOrder = Pick<TOrder, 'number'>;
+
+export type TOrdersSocketMessage = {
+  success: boolean;
+  message?: string;
+  orders?: unknown;
+  total?: unknown;
+  totalToday?: unknown;
+};
+
+export type TSocketStatus = 'offline' | 'connecting' | 'online';
 
 export type TUser = {
   email: string;

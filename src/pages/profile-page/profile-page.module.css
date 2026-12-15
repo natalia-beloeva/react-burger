@@ -1,9 +1,12 @@
 .page {
   display: flex;
+  flex: 1;
   gap: 60px;
   width: 1240px;
+  min-height: 0;
   margin: 0 auto;
   padding-right: 16px;
+  padding-bottom: 40px;
   padding-left: 16px;
 }
 
