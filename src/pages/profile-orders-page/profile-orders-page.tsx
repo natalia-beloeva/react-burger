@@ -9,7 +9,7 @@ import {
   profileOrdersDisconnect,
   selectProfileOrders,
   selectProfileOrdersError,
-  selectProfileOrdersStatus,
+  selectProfileOrdersIsLoaded,
 } from '@services/profile-orders/profile-orders-slice';
 import { PROFILE_ORDERS_SOCKET_URL } from '@utils/constants';
 import { getAccessToken } from '@utils/local-storage';
@@ -19,7 +19,7 @@ import styles from './profile-orders-page.module.css';
 export const ProfileOrdersPage = (): React.JSX.Element => {
   const dispatch = useAppDispatch();
   const orders = useAppSelector(selectProfileOrders);
-  const status = useAppSelector(selectProfileOrdersStatus);
+  const isLoaded = useAppSelector(selectProfileOrdersIsLoaded);
   const error = useAppSelector(selectProfileOrdersError);
 
   useEffect(() => {
@@ -48,7 +48,7 @@ export const ProfileOrdersPage = (): React.JSX.Element => {
     );
   }
 
-  if (orders.length === 0 && status !== 'online') {
+  if (orders.length === 0 && !isLoaded) {
     return <Preloader />;
   }
 

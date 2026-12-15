@@ -8,12 +8,14 @@ import type { TOrder, TOrdersSocketMessage, TSocketStatus } from '@utils/types';
 type TProfileOrdersState = {
   orders: TOrder[];
   status: TSocketStatus;
+  isLoaded: boolean;
   error: string | null;
 };
 
 const initialState: TProfileOrdersState = {
   orders: [],
   status: 'offline',
+  isLoaded: false,
   error: null,
 };
 
@@ -26,6 +28,7 @@ export const profileOrdersSlice = createSlice({
   reducers: {
     profileOrdersConnecting: (state) => {
       state.status = 'connecting';
+      state.isLoaded = false;
       state.error = null;
     },
     profileOrdersOpen: (state) => {
@@ -46,6 +49,7 @@ export const profileOrdersSlice = createSlice({
       }
 
       state.orders = orders.filter(isValidOrder);
+      state.isLoaded = true;
       state.error = null;
     },
   },
@@ -54,7 +58,7 @@ export const profileOrdersSlice = createSlice({
   },
   selectors: {
     selectProfileOrders: (state) => state.orders,
-    selectProfileOrdersStatus: (state) => state.status,
+    selectProfileOrdersIsLoaded: (state) => state.isLoaded,
     selectProfileOrdersError: (state) => state.error,
   },
 });
@@ -69,6 +73,6 @@ export const {
 
 export const {
   selectProfileOrders,
-  selectProfileOrdersStatus,
+  selectProfileOrdersIsLoaded,
   selectProfileOrdersError,
 } = profileOrdersSlice.selectors;

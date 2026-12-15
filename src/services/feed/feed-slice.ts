@@ -10,6 +10,7 @@ type TFeedState = {
   total: number;
   totalToday: number;
   status: TSocketStatus;
+  isLoaded: boolean;
   error: string | null;
 };
 
@@ -18,6 +19,7 @@ const initialState: TFeedState = {
   total: 0,
   totalToday: 0,
   status: 'offline',
+  isLoaded: false,
   error: null,
 };
 
@@ -30,6 +32,7 @@ export const feedSlice = createSlice({
   reducers: {
     feedConnecting: (state) => {
       state.status = 'connecting';
+      state.isLoaded = false;
       state.error = null;
     },
     feedOpen: (state) => {
@@ -50,6 +53,7 @@ export const feedSlice = createSlice({
       }
 
       state.orders = orders.filter(isValidOrder);
+      state.isLoaded = true;
       state.total = typeof total === 'number' ? total : 0;
       state.totalToday = typeof totalToday === 'number' ? totalToday : 0;
       state.error = null;
@@ -59,7 +63,7 @@ export const feedSlice = createSlice({
     selectFeedOrders: (state) => state.orders,
     selectFeedTotal: (state) => state.total,
     selectFeedTotalToday: (state) => state.totalToday,
-    selectFeedStatus: (state) => state.status,
+    selectFeedIsLoaded: (state) => state.isLoaded,
     selectFeedError: (state) => state.error,
   },
 });
@@ -71,6 +75,6 @@ export const {
   selectFeedOrders,
   selectFeedTotal,
   selectFeedTotalToday,
-  selectFeedStatus,
+  selectFeedIsLoaded,
   selectFeedError,
 } = feedSlice.selectors;

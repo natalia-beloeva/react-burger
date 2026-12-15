@@ -9,7 +9,7 @@ import {
   feedDisconnect,
   selectFeedError,
   selectFeedOrders,
-  selectFeedStatus,
+  selectFeedIsLoaded,
 } from '@services/feed/feed-slice';
 import { useAppDispatch, useAppSelector } from '@services/hooks';
 import { FEED_SOCKET_URL } from '@utils/constants';
@@ -19,7 +19,7 @@ import styles from './feed-page.module.css';
 export const FeedPage = (): React.JSX.Element => {
   const dispatch = useAppDispatch();
   const orders = useAppSelector(selectFeedOrders);
-  const status = useAppSelector(selectFeedStatus);
+  const isLoaded = useAppSelector(selectFeedIsLoaded);
   const error = useAppSelector(selectFeedError);
 
   useEffect(() => {
@@ -43,9 +43,9 @@ export const FeedPage = (): React.JSX.Element => {
         />
       )}
 
-      {!hasOrders && !error && status !== 'online' && <Preloader />}
+      {!hasOrders && !error && !isLoaded && <Preloader />}
 
-      {!hasOrders && !error && status === 'online' && (
+      {!hasOrders && !error && isLoaded && (
         <p className="text text_type_main-medium text_color_inactive">
           Пока нет ни одного заказа
         </p>
