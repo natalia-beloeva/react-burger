@@ -1,5 +1,6 @@
 import {
   AUTH_ERROR_STATUSES,
+  BEARER_PREFIX,
   FORGOT_PASSWORD_URL,
   INGREDIENTS_URL,
   JSON_HEADERS,
@@ -86,7 +87,7 @@ const request = async <T extends TServerResponse>(
   return checkResponse<T>(response, errorMessage);
 };
 
-const refreshTokens = async (): Promise<void> => {
+export const refreshTokens = async (): Promise<void> => {
   const responseBody = await request<TTokensResponse>(
     TOKEN_URL,
     { method: 'POST', body: JSON.stringify({ token: getRefreshToken() }) },
@@ -106,7 +107,10 @@ const requestWithRefresh = async <T extends TServerResponse>(
       url,
       {
         ...options,
-        headers: { ...options.headers, authorization: getAccessToken() ?? '' },
+        headers: {
+          ...options.headers,
+          authorization: `${BEARER_PREFIX}${getAccessToken() ?? ''}`,
+        },
       },
       errorMessage
     );

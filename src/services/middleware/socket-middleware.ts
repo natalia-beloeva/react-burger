@@ -1,3 +1,7 @@
+import { refreshTokens } from '@utils/api';
+import { INVALID_TOKEN_MESSAGE } from '@utils/constants';
+import { getAccessToken } from '@utils/local-storage';
+
 import type {
   ActionCreatorWithoutPayload,
   ActionCreatorWithPayload,
@@ -14,52 +18,96 @@ export type TSocketActions<TMessage> = {
   onMessage: ActionCreatorWithPayload<TMessage>;
 };
 
-export const createSocketMiddleware = <TMessage>({
-  connect,
-  disconnect,
-  onConnecting,
-  onOpen,
-  onClose,
-  onError,
-  onMessage,
-}: TSocketActions<TMessage>): Middleware => {
+type TSocketOptions = {
+  withTokenRefresh?: boolean;
+};
+
+const isInvalidTokenMessage = (data: unknown): boolean =>
+  typeof data === 'object' &&
+  data !== null &&
+  'message' in data &&
+  data.message === INVALID_TOKEN_MESSAGE;
+
+const getUrlWithFreshToken = (url: string): string => {
+  const urlWithToken = new URL(url);
+  urlWithToken.searchParams.set('token', getAccessToken() ?? '');
+
+  return urlWithToken.toString();
+};
+
+export const createSocketMiddleware = <TMessage>(
+  {
+    connect,
+    disconnect,
+    onConnecting,
+    onOpen,
+    onClose,
+    onError,
+    onMessage,
+  }: TSocketActions<TMessage>,
+  { withTokenRefresh = false }: TSocketOptions = {}
+): Middleware => {
   return (store) => {
     let socket: WebSocket | null = null;
+    let connectionId = 0;
 
     return (next) => (action) => {
       if (connect.match(action)) {
         socket?.close();
 
-        const currentSocket = new WebSocket(action.payload);
-        socket = currentSocket;
+        const url = action.payload;
+        const currentConnectionId = ++connectionId;
+        const isCurrent = (): boolean => currentConnectionId === connectionId;
+
+        socket = new WebSocket(url);
         store.dispatch(onConnecting());
 
-        currentSocket.onopen = (): void => {
-          if (socket === currentSocket) {
+        socket.onopen = (): void => {
+          if (isCurrent()) {
             store.dispatch(onOpen());
           }
         };
 
-        currentSocket.onerror = (): void => {
-          if (socket === currentSocket) {
+        socket.onerror = (): void => {
+          if (isCurrent()) {
             store.dispatch(onError('Ошибка соединения с сервером'));
           }
         };
 
-        currentSocket.onmessage = (event: MessageEvent<string>): void => {
-          if (socket !== currentSocket) {
+        socket.onmessage = (event: MessageEvent<string>): void => {
+          if (!isCurrent()) {
             return;
           }
 
+          let data: unknown;
+
           try {
-            store.dispatch(onMessage(JSON.parse(event.data) as TMessage));
+            data = JSON.parse(event.data);
           } catch {
             store.dispatch(onError('Не удалось прочитать данные с сервера'));
+            return;
           }
+
+          if (withTokenRefresh && isInvalidTokenMessage(data)) {
+            refreshTokens()
+              .then(() => {
+                if (isCurrent()) {
+                  store.dispatch(connect(getUrlWithFreshToken(url)));
+                }
+              })
+              .catch(() => {
+                if (isCurrent()) {
+                  store.dispatch(onError('Не удалось обновить авторизацию'));
+                }
+              });
+            return;
+          }
+
+          store.dispatch(onMessage(data as TMessage));
         };
 
-        currentSocket.onclose = (): void => {
-          if (socket === currentSocket) {
+        socket.onclose = (): void => {
+          if (isCurrent()) {
             socket = null;
             store.dispatch(onClose());
           }
@@ -67,6 +115,7 @@ export const createSocketMiddleware = <TMessage>({
       }
 
       if (disconnect.match(action)) {
+        connectionId += 1;
         socket?.close();
         socket = null;
         store.dispatch(onClose());

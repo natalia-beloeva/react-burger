@@ -14,6 +14,7 @@ export const FORGOT_PASSWORD_URL = `${BASE_URL}/password-reset`;
 export const RESET_PASSWORD_URL = `${BASE_URL}/password-reset/reset`;
 
 export const FEED_SOCKET_URL = `${SOCKET_BASE_URL}/orders/all`;
+export const PROFILE_ORDERS_SOCKET_URL = `${SOCKET_BASE_URL}/orders`;
 
 export const ACCESS_TOKEN_KEY = 'accessToken';
 export const REFRESH_TOKEN_KEY = 'refreshToken';
@@ -24,6 +25,8 @@ export const JSON_HEADERS = {
 };
 
 export const AUTH_ERROR_STATUSES = [401, 403];
+export const BEARER_PREFIX = 'Bearer ';
+export const INVALID_TOKEN_MESSAGE = 'Invalid or missing token';
 
 export const INGREDIENT_CATEGORIES: { type: TIngredientType; title: string }[] = [
   { type: 'bun', title: 'Булки' },

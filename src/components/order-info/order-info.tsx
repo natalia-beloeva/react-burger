@@ -13,7 +13,7 @@ import {
   selectOrderInfo,
   selectOrderInfoError,
 } from '@services/order-info/order-info-slice';
-import { MOCK_PROFILE_ORDERS } from '@utils/mock-orders';
+import { selectProfileOrders } from '@services/profile-orders/profile-orders-slice';
 
 type TOrderInfoProps = {
   isNumberCentered?: boolean;
@@ -26,13 +26,14 @@ export const OrderInfo = ({
   const { id } = useParams();
 
   const feedOrders = useAppSelector(selectFeedOrders);
+  const profileOrders = useAppSelector(selectProfileOrders);
   const isIngredientsLoading = useAppSelector(selectIngredientsLoading);
   const fetchedOrder = useAppSelector(selectOrderInfo);
   const error = useAppSelector(selectOrderInfoError);
 
   const orderFromList =
     feedOrders.find((order) => order._id === id) ??
-    MOCK_PROFILE_ORDERS.find((order) => order._id === id);
+    profileOrders.find((order) => order._id === id);
   const isOrderInList = orderFromList !== undefined;
   const order = orderFromList ?? (fetchedOrder?._id === id ? fetchedOrder : null);
 
@@ -48,13 +49,13 @@ export const OrderInfo = ({
     };
   }, [dispatch, id, isOrderInList]);
 
+  if (order && !isIngredientsLoading) {
+    return <OrderInfoContent order={order} isNumberCentered={isNumberCentered} />;
+  }
+
   if (error) {
     return <ErrorMessage title="Не удалось загрузить заказ" details={error} />;
   }
 
-  if (!order || isIngredientsLoading) {
-    return <Preloader />;
-  }
-
-  return <OrderInfoContent order={order} isNumberCentered={isNumberCentered} />;
+  return <Preloader />;
 };
