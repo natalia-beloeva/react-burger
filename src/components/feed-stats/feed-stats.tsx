@@ -1,24 +1,28 @@
 import { useMemo } from 'react';
 
+import {
+  selectFeedOrders,
+  selectFeedTotal,
+  selectFeedTotalToday,
+} from '@services/feed/feed-slice';
+import { useAppSelector } from '@services/hooks';
 import { FEED_STATS_ORDERS_LIMIT } from '@utils/constants';
 import { formatOrderNumber } from '@utils/format-order-number';
 
-import type { TOrdersFeed } from '@utils/types';
-
 import styles from './feed-stats.module.css';
 
-type TFeedStatsProps = {
-  feed: TOrdersFeed;
-};
+export const FeedStats = (): React.JSX.Element => {
+  const orders = useAppSelector(selectFeedOrders);
+  const total = useAppSelector(selectFeedTotal);
+  const totalToday = useAppSelector(selectFeedTotalToday);
 
-export const FeedStats = ({ feed }: TFeedStatsProps): React.JSX.Element => {
   const boards = useMemo(() => {
-    const doneNumbers = feed.orders
+    const doneNumbers = orders
       .filter((order) => order.status === 'done')
       .slice(0, FEED_STATS_ORDERS_LIMIT)
       .map((order) => order.number);
 
-    const inProgressNumbers = feed.orders
+    const inProgressNumbers = orders
       .filter((order) => order.status !== 'done')
       .slice(0, FEED_STATS_ORDERS_LIMIT)
       .map((order) => order.number);
@@ -27,10 +31,10 @@ export const FeedStats = ({ feed }: TFeedStatsProps): React.JSX.Element => {
       { title: 'Готовы:', numbers: doneNumbers, extraClass: styles.done },
       { title: 'В работе:', numbers: inProgressNumbers, extraClass: '' },
     ];
-  }, [feed.orders]);
+  }, [orders]);
 
   return (
-    <section className={styles.stats}>
+    <section className={`${styles.stats} custom-scroll`}>
       <div className={styles.boards}>
         {boards.map((board) => (
           <div key={board.title} className={styles.board}>
@@ -51,10 +55,10 @@ export const FeedStats = ({ feed }: TFeedStatsProps): React.JSX.Element => {
       </div>
 
       <h2 className="text text_type_main-medium mt-15">Выполнено за все время:</h2>
-      <p className={`${styles.total} text text_type_digits-large`}>{feed.total}</p>
+      <p className={`${styles.total} text text_type_digits-large`}>{total}</p>
 
       <h2 className="text text_type_main-medium mt-15">Выполнено за сегодня:</h2>
-      <p className={`${styles.total} text text_type_digits-large`}>{feed.totalToday}</p>
+      <p className={`${styles.total} text text_type_digits-large`}>{totalToday}</p>
     </section>
   );
 };

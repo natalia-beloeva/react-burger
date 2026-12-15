@@ -1,6 +1,7 @@
 import { combineSlices } from '@reduxjs/toolkit';
 
 import { burgerConstructorSlice } from '@services/burger-constructor/burger-constructor-slice';
+import { feedSlice } from '@services/feed/feed-slice';
 import { ingredientsSlice } from '@services/ingredients/ingredients-slice';
 import { orderInfoSlice } from '@services/order-info/order-info-slice';
 import { orderSlice } from '@services/order/order-slice';
@@ -13,5 +14,6 @@ export const rootReducer = combineSlices(
   orderSlice,
   orderInfoSlice,
   burgerConstructorSlice,
-  userSlice
+  userSlice,
+  feedSlice
 );

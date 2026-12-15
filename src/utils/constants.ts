@@ -1,6 +1,7 @@
 import type { TIngredientType, TOrderStatus } from '@utils/types';
 
 export const BASE_URL = 'https://new-stellarburgers.education-services.ru/api';
+export const SOCKET_BASE_URL = 'wss://new-stellarburgers.education-services.ru';
 
 export const INGREDIENTS_URL = `${BASE_URL}/ingredients`;
 export const ORDERS_URL = `${BASE_URL}/orders`;
@@ -11,6 +12,8 @@ export const TOKEN_URL = `${BASE_URL}/auth/token`;
 export const USER_URL = `${BASE_URL}/auth/user`;
 export const FORGOT_PASSWORD_URL = `${BASE_URL}/password-reset`;
 export const RESET_PASSWORD_URL = `${BASE_URL}/password-reset/reset`;
+
+export const FEED_SOCKET_URL = `${SOCKET_BASE_URL}/orders/all`;
 
 export const ACCESS_TOKEN_KEY = 'accessToken';
 export const REFRESH_TOKEN_KEY = 'refreshToken';
@@ -39,4 +42,4 @@ export const ORDER_STATUS_NAMES: Record<TOrderStatus, string> = {
 
 export const ORDER_NUMBER_LENGTH = 6;
 export const ORDER_CARD_INGREDIENTS_LIMIT = 6;
-export const FEED_STATS_ORDERS_LIMIT = 10;
+export const FEED_STATS_ORDERS_LIMIT = 20;

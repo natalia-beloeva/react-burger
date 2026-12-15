@@ -41,6 +41,13 @@ export type TOrdersFeed = {
   totalToday: number;
 };
 
+export type TOrdersSocketMessage = Partial<TOrdersFeed> & {
+  success: boolean;
+  message?: string;
+};
+
+export type TSocketStatus = 'offline' | 'connecting' | 'online';
+
 export type TUser = {
   email: string;
   name: string;

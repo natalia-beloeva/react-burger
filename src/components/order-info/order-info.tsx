@@ -4,6 +4,7 @@ import { useParams } from 'react-router-dom';
 
 import { ErrorMessage } from '@components/error-message/error-message';
 import { OrderInfoContent } from '@components/order-info/components/order-info-content/order-info-content';
+import { selectFeedOrders } from '@services/feed/feed-slice';
 import { useAppDispatch, useAppSelector } from '@services/hooks';
 import { selectIngredientsLoading } from '@services/ingredients/ingredients-slice';
 import {
@@ -12,9 +13,7 @@ import {
   selectOrderInfo,
   selectOrderInfoError,
 } from '@services/order-info/order-info-slice';
-import { MOCK_FEED, MOCK_PROFILE_ORDERS } from '@utils/mock-orders';
-
-const MOCK_ORDERS = [...MOCK_FEED.orders, ...MOCK_PROFILE_ORDERS];
+import { MOCK_PROFILE_ORDERS } from '@utils/mock-orders';
 
 type TOrderInfoProps = {
   isNumberCentered?: boolean;
@@ -26,11 +25,14 @@ export const OrderInfo = ({
   const dispatch = useAppDispatch();
   const { id } = useParams();
 
+  const feedOrders = useAppSelector(selectFeedOrders);
   const isIngredientsLoading = useAppSelector(selectIngredientsLoading);
   const fetchedOrder = useAppSelector(selectOrderInfo);
   const error = useAppSelector(selectOrderInfoError);
 
-  const orderFromList = MOCK_ORDERS.find((order) => order._id === id);
+  const orderFromList =
+    feedOrders.find((order) => order._id === id) ??
+    MOCK_PROFILE_ORDERS.find((order) => order._id === id);
   const isOrderInList = orderFromList !== undefined;
   const order = orderFromList ?? (fetchedOrder?._id === id ? fetchedOrder : null);
 

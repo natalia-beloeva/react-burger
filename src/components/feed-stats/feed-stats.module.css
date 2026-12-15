@@ -1,5 +1,6 @@
 .stats {
   width: 580px;
+  overflow-y: auto;
 }
 
 .boards {
@@ -13,7 +14,7 @@
 
 .numbers {
   display: grid;
-  grid-template-rows: repeat(5, auto);
+  grid-template-rows: repeat(10, auto);
   grid-auto-flow: column;
   justify-content: start;
   gap: 8px 24px;
