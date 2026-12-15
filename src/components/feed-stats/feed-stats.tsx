@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 
+import { useDisplayableOrders } from '@hooks/use-displayable-orders';
 import {
   selectFeedOrders,
   selectFeedTotal,
@@ -12,7 +13,8 @@ import { formatOrderNumber } from '@utils/format-order-number';
 import styles from './feed-stats.module.css';
 
 export const FeedStats = (): React.JSX.Element => {
-  const orders = useAppSelector(selectFeedOrders);
+  const feedOrders = useAppSelector(selectFeedOrders);
+  const orders = useDisplayableOrders(feedOrders);
   const total = useAppSelector(selectFeedTotal);
   const totalToday = useAppSelector(selectFeedTotalToday);
 

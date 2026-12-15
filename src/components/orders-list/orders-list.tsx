@@ -1,4 +1,5 @@
 import { OrderCard } from '@components/order-card/order-card';
+import { useDisplayableOrders } from '@hooks/use-displayable-orders';
 
 import type { TOrder } from '@utils/types';
 
@@ -15,9 +16,11 @@ export const OrdersList = ({
   basePath,
   isStatusVisible = false,
 }: TOrdersListProps): React.JSX.Element => {
+  const displayableOrders = useDisplayableOrders(orders);
+
   return (
     <ul className={`${styles.list} custom-scroll`}>
-      {orders.map((order) => (
+      {displayableOrders.map((order) => (
         <li key={order._id}>
           <OrderCard
             order={order}

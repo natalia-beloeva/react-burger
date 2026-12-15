@@ -1,5 +1,5 @@
 import { refreshTokens } from '@utils/api';
-import { INVALID_TOKEN_MESSAGE } from '@utils/constants';
+import { INVALID_TOKEN_MESSAGE, SOCKET_RECONNECT_DELAY } from '@utils/constants';
 import { getAccessToken } from '@utils/local-storage';
 
 import type {
@@ -50,9 +50,11 @@ export const createSocketMiddleware = <TMessage>(
   return (store) => {
     let socket: WebSocket | null = null;
     let connectionId = 0;
+    let reconnectTimer: ReturnType<typeof setTimeout> | undefined;
 
     return (next) => (action) => {
       if (connect.match(action)) {
+        clearTimeout(reconnectTimer);
         socket?.close();
 
         const url = action.payload;
@@ -89,14 +91,18 @@ export const createSocketMiddleware = <TMessage>(
           }
 
           if (withTokenRefresh && isInvalidTokenMessage(data)) {
+            const refreshConnectionId = ++connectionId;
+            socket?.close();
+            socket = null;
+
             refreshTokens()
               .then(() => {
-                if (isCurrent()) {
+                if (refreshConnectionId === connectionId) {
                   store.dispatch(connect(getUrlWithFreshToken(url)));
                 }
               })
               .catch(() => {
-                if (isCurrent()) {
+                if (refreshConnectionId === connectionId) {
                   store.dispatch(onError('Не удалось обновить авторизацию'));
                 }
               });
@@ -107,14 +113,25 @@ export const createSocketMiddleware = <TMessage>(
         };
 
         socket.onclose = (): void => {
-          if (isCurrent()) {
-            socket = null;
-            store.dispatch(onClose());
+          if (!isCurrent()) {
+            return;
           }
+
+          socket = null;
+          store.dispatch(onClose());
+
+          reconnectTimer = setTimeout(() => {
+            if (isCurrent()) {
+              store.dispatch(
+                connect(withTokenRefresh ? getUrlWithFreshToken(url) : url)
+              );
+            }
+          }, SOCKET_RECONNECT_DELAY);
         };
       }
 
       if (disconnect.match(action)) {
+        clearTimeout(reconnectTimer);
         connectionId += 1;
         socket?.close();
         socket = null;

@@ -35,15 +35,12 @@ export type TOrder = {
 
 export type TCreatedOrder = Pick<TOrder, 'number'>;
 
-export type TOrdersFeed = {
-  orders: TOrder[];
-  total: number;
-  totalToday: number;
-};
-
-export type TOrdersSocketMessage = Partial<TOrdersFeed> & {
+export type TOrdersSocketMessage = {
   success: boolean;
   message?: string;
+  orders?: unknown;
+  total?: unknown;
+  totalToday?: unknown;
 };
 
 export type TSocketStatus = 'offline' | 'connecting' | 'online';

@@ -1,5 +1,7 @@
 import { createAction, createSlice } from '@reduxjs/toolkit';
 
+import { isValidOrder } from '@utils/is-valid-order';
+
 import type { PayloadAction } from '@reduxjs/toolkit';
 import type { TOrder, TOrdersSocketMessage, TSocketStatus } from '@utils/types';
 
@@ -42,14 +44,14 @@ export const feedSlice = createSlice({
     feedMessage: (state, action: PayloadAction<TOrdersSocketMessage>) => {
       const { success, message, orders, total, totalToday } = action.payload;
 
-      if (!success || !orders) {
+      if (!success || !Array.isArray(orders)) {
         state.error = message ?? 'Не удалось получить ленту заказов';
         return;
       }
 
-      state.orders = orders;
-      state.total = total ?? 0;
-      state.totalToday = totalToday ?? 0;
+      state.orders = orders.filter(isValidOrder);
+      state.total = typeof total === 'number' ? total : 0;
+      state.totalToday = typeof totalToday === 'number' ? totalToday : 0;
       state.error = null;
     },
   },

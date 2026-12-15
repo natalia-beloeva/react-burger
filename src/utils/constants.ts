@@ -15,6 +15,7 @@ export const RESET_PASSWORD_URL = `${BASE_URL}/password-reset/reset`;
 
 export const FEED_SOCKET_URL = `${SOCKET_BASE_URL}/orders/all`;
 export const PROFILE_ORDERS_SOCKET_URL = `${SOCKET_BASE_URL}/orders`;
+export const SOCKET_RECONNECT_DELAY = 3000;
 
 export const ACCESS_TOKEN_KEY = 'accessToken';
 export const REFRESH_TOKEN_KEY = 'refreshToken';

@@ -1,5 +1,7 @@
 import { createAction, createSlice } from '@reduxjs/toolkit';
 
+import { isValidOrder } from '@utils/is-valid-order';
+
 import type { PayloadAction } from '@reduxjs/toolkit';
 import type { TOrder, TOrdersSocketMessage, TSocketStatus } from '@utils/types';
 
@@ -38,12 +40,12 @@ export const profileOrdersSlice = createSlice({
     profileOrdersMessage: (state, action: PayloadAction<TOrdersSocketMessage>) => {
       const { success, message, orders } = action.payload;
 
-      if (!success || !orders) {
+      if (!success || !Array.isArray(orders)) {
         state.error = message ?? 'Не удалось получить историю заказов';
         return;
       }
 
-      state.orders = orders;
+      state.orders = orders.filter(isValidOrder);
       state.error = null;
     },
   },
