@@ -49,6 +49,9 @@ export const profileOrdersSlice = createSlice({
       state.error = null;
     },
   },
+  extraReducers: (builder) => {
+    builder.addCase(profileOrdersDisconnect, () => initialState);
+  },
   selectors: {
     selectProfileOrders: (state) => state.orders,
     selectProfileOrdersStatus: (state) => state.status,
