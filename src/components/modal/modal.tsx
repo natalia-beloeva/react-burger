@@ -33,9 +33,7 @@ export const Modal = ({ title, onClose, children }: TModalProps): React.JSX.Elem
     <>
       <ModalOverlay onClose={onClose} />
       <div className={styles.modal} data-testid="modal">
-        {title && (
-          <h2 className={`${styles.title} text text_type_main-large`}>{title}</h2>
-        )}
+        {title && <h2 className={`${styles.title} text_type_main-large`}>{title}</h2>}
 
         <button
           type="button"
