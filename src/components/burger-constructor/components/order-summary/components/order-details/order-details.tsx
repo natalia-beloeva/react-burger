@@ -11,7 +11,12 @@ type TOrderDetailsProps = {
 export const OrderDetails = ({ order }: TOrderDetailsProps): React.JSX.Element => {
   return (
     <div className={`${styles.details} pb-15`}>
-      <p className={`${styles.number} text text_type_digits-large`}>{order.number}</p>
+      <p
+        className={`${styles.number} text text_type_digits-large`}
+        data-testid="order-number"
+      >
+        {order.number}
+      </p>
 
       <p className="text text_type_main-medium mt-8">идентификатор заказа</p>
 

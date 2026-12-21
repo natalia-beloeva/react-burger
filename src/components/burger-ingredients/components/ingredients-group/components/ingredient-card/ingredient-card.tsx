@@ -46,6 +46,7 @@ const IngredientCardComponent = ({
       className={`${styles.card} ${isDragging ? styles.dragging : ''}`}
       role="button"
       tabIndex={0}
+      data-testid="ingredient-card"
       onClick={() => onClick(ingredient)}
       onKeyDown={handleKeyDown}
     >

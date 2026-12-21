@@ -49,7 +49,10 @@ export const OrderSummary = (): React.JSX.Element => {
   return (
     <>
       <div className={styles.summary}>
-        <p className={`${styles.total} text text_type_digits-medium`}>
+        <p
+          className={`${styles.total} text text_type_digits-medium`}
+          data-testid="total-price"
+        >
           {totalPrice}
           <CurrencyIcon type="primary" />
         </p>

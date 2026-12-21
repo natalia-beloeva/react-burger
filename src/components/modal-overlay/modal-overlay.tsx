@@ -5,5 +5,12 @@ type TModalOverlayProps = {
 };
 
 export const ModalOverlay = ({ onClose }: TModalOverlayProps): React.JSX.Element => {
-  return <div className={styles.overlay} aria-hidden={true} onClick={onClose} />;
+  return (
+    <div
+      className={styles.overlay}
+      aria-hidden={true}
+      data-testid="modal-overlay"
+      onClick={onClose}
+    />
+  );
 };
