@@ -1,6 +1,6 @@
 import { createSelector, createSlice, nanoid } from '@reduxjs/toolkit';
 
-import { placeOrder } from '@services/order/order-slice';
+import { placeOrder } from '@services/order/order-thunks';
 
 import type { PayloadAction } from '@reduxjs/toolkit';
 import type { TConstructorIngredient, TIngredient } from '@utils/types';

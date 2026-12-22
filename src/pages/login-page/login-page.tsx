@@ -4,7 +4,8 @@ import { useEffect } from 'react';
 import { AuthForm } from '@components/auth-form/auth-form';
 import { useForm } from '@hooks/use-form';
 import { useAppDispatch, useAppSelector } from '@services/hooks';
-import { clearUserError, loginUser, selectUserError } from '@services/user/user-slice';
+import { clearUserError, selectUserError } from '@services/user/user-slice';
+import { loginUser } from '@services/user/user-thunks';
 
 export const LoginPage = (): React.JSX.Element => {
   const dispatch = useAppDispatch();

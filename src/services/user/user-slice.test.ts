@@ -1,15 +1,14 @@
 import { TEST_USER } from '@/test/test-data';
 import { describe, expect, it } from 'vitest';
 
+import { clearUserError, userSlice } from '@services/user/user-slice';
 import {
   checkUserAuth,
-  clearUserError,
   loginUser,
   logoutUser,
   registerUser,
   updateUserData,
-  userSlice,
-} from '@services/user/user-slice';
+} from '@services/user/user-thunks';
 
 const reducer = userSlice.reducer;
 

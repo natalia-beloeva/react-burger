@@ -1,7 +1,8 @@
 import { TEST_BUN } from '@/test/test-data';
 import { describe, expect, it } from 'vitest';
 
-import { clearOrder, orderSlice, placeOrder } from '@services/order/order-slice';
+import { clearOrder, orderSlice } from '@services/order/order-slice';
+import { placeOrder } from '@services/order/order-thunks';
 
 const reducer = orderSlice.reducer;
 const ingredientIds = [TEST_BUN._id, TEST_BUN._id];

@@ -13,7 +13,7 @@ import {
   moveIngredient,
   removeIngredient,
 } from '@services/burger-constructor/burger-constructor-slice';
-import { placeOrder } from '@services/order/order-slice';
+import { placeOrder } from '@services/order/order-thunks';
 
 const reducer = burgerConstructorSlice.reducer;
 

@@ -1,6 +1,6 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
 
-import { getOrder } from '@utils/api';
+import { fetchOrder } from '@services/order-info/order-info-thunks';
 
 import type { TOrder } from '@utils/types';
 
@@ -15,8 +15,6 @@ const initialState: TOrderInfoState = {
   isLoading: false,
   error: null,
 };
-
-export const fetchOrder = createAsyncThunk('orderInfo/fetchOrder', getOrder);
 
 export const orderInfoSlice = createSlice({
   name: 'orderInfo',

@@ -1,11 +1,8 @@
 import { TEST_ORDER } from '@/test/test-data';
 import { describe, expect, it } from 'vitest';
 
-import {
-  clearOrderInfo,
-  fetchOrder,
-  orderInfoSlice,
-} from '@services/order-info/order-info-slice';
+import { clearOrderInfo, orderInfoSlice } from '@services/order-info/order-info-slice';
+import { fetchOrder } from '@services/order-info/order-info-thunks';
 
 const reducer = orderInfoSlice.reducer;
 

@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useMatch } from 'react-router-dom';
 
 import { useAppDispatch } from '@services/hooks';
-import { logoutUser } from '@services/user/user-slice';
+import { logoutUser } from '@services/user/user-thunks';
 
 import type { NavLinkRenderProps } from 'react-router-dom';
 

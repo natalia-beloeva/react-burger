@@ -19,8 +19,8 @@ import { ProfilePage } from '@pages/profile-page/profile-page';
 import { RegisterPage } from '@pages/register-page/register-page';
 import { ResetPasswordPage } from '@pages/reset-password-page/reset-password-page';
 import { useAppDispatch } from '@services/hooks';
-import { fetchIngredients } from '@services/ingredients/ingredients-slice';
-import { checkUserAuth } from '@services/user/user-slice';
+import { fetchIngredients } from '@services/ingredients/ingredients-thunks';
+import { checkUserAuth } from '@services/user/user-thunks';
 
 import type { TLocationState } from '@utils/types';
 

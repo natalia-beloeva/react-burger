@@ -1,10 +1,8 @@
 import { TEST_BUN, TEST_MAIN } from '@/test/test-data';
 import { describe, expect, it } from 'vitest';
 
-import {
-  fetchIngredients,
-  ingredientsSlice,
-} from '@services/ingredients/ingredients-slice';
+import { ingredientsSlice } from '@services/ingredients/ingredients-slice';
+import { fetchIngredients } from '@services/ingredients/ingredients-thunks';
 
 const reducer = ingredientsSlice.reducer;
 
