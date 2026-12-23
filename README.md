@@ -1,4 +1,8 @@
-# Стартер на TypeScript для проекта Stellar Burger
+# Stellar Burgers
+
+## Демо
+
+Приложение доступно по ссылке: https://natalia-beloeva.github.io/react-burger/
 
 ## Процедура создания коммита с проверками
 

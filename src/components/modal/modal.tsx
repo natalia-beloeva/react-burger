@@ -32,15 +32,14 @@ export const Modal = ({ title, onClose, children }: TModalProps): React.JSX.Elem
   return createPortal(
     <>
       <ModalOverlay onClose={onClose} />
-      <div className={styles.modal}>
-        {title && (
-          <h2 className={`${styles.title} text text_type_main-large`}>{title}</h2>
-        )}
+      <div className={styles.modal} data-testid="modal">
+        {title && <h2 className={`${styles.title} text_type_main-large`}>{title}</h2>}
 
         <button
           type="button"
           className={styles.close}
           aria-label="Закрыть модальное окно"
+          data-testid="modal-close"
           onClick={onClose}
         >
           <CloseIcon type="primary" aria-hidden={true} />

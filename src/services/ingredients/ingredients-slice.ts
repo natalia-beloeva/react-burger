@@ -1,6 +1,6 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
 
-import { getIngredients } from '@utils/api';
+import { fetchIngredients } from '@services/ingredients/ingredients-thunks';
 
 import type { TIngredient } from '@utils/types';
 
@@ -10,16 +10,11 @@ type TIngredientsState = {
   error: string | null;
 };
 
-const initialState: TIngredientsState = {
+export const initialState: TIngredientsState = {
   items: [],
   isLoading: true,
   error: null,
 };
-
-export const fetchIngredients = createAsyncThunk(
-  'ingredients/fetchIngredients',
-  getIngredients
-);
 
 export const ingredientsSlice = createSlice({
   name: 'ingredients',

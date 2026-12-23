@@ -8,11 +8,8 @@ import { useEffect } from 'react';
 import { AuthForm } from '@components/auth-form/auth-form';
 import { useForm } from '@hooks/use-form';
 import { useAppDispatch, useAppSelector } from '@services/hooks';
-import {
-  clearUserError,
-  registerUser,
-  selectUserError,
-} from '@services/user/user-slice';
+import { clearUserError, selectUserError } from '@services/user/user-slice';
+import { registerUser } from '@services/user/user-thunks';
 
 export const RegisterPage = (): React.JSX.Element => {
   const dispatch = useAppDispatch();

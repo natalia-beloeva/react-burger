@@ -7,11 +7,8 @@ import {
 
 import { useForm } from '@hooks/use-form';
 import { useAppDispatch, useAppSelector } from '@services/hooks';
-import {
-  selectUser,
-  selectUserLoading,
-  updateUserData,
-} from '@services/user/user-slice';
+import { selectUser, selectUserLoading } from '@services/user/user-slice';
+import { updateUserData } from '@services/user/user-thunks';
 
 import styles from './profile-form.module.css';
 

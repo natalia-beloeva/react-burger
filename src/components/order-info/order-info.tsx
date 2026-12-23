@@ -9,10 +9,10 @@ import { useAppDispatch, useAppSelector } from '@services/hooks';
 import { selectIngredientsLoading } from '@services/ingredients/ingredients-slice';
 import {
   clearOrderInfo,
-  fetchOrder,
   selectOrderInfo,
   selectOrderInfoError,
 } from '@services/order-info/order-info-slice';
+import { fetchOrder } from '@services/order-info/order-info-thunks';
 import { selectProfileOrders } from '@services/profile-orders/profile-orders-slice';
 
 type TOrderInfoProps = {

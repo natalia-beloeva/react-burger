@@ -11,12 +11,12 @@ import {
 } from '@services/burger-constructor/burger-constructor-slice';
 import { useAppDispatch, useAppSelector } from '@services/hooks';
 import {
-  placeOrder,
   clearOrder,
   selectOrder,
   selectOrderError,
   selectOrderLoading,
 } from '@services/order/order-slice';
+import { placeOrder } from '@services/order/order-thunks';
 import { selectUser } from '@services/user/user-slice';
 
 import styles from './order-summary.module.css';
@@ -49,7 +49,10 @@ export const OrderSummary = (): React.JSX.Element => {
   return (
     <>
       <div className={styles.summary}>
-        <p className={`${styles.total} text text_type_digits-medium`}>
+        <p
+          className={`${styles.total} text text_type_digits-medium`}
+          data-testid="total-price"
+        >
           {totalPrice}
           <CurrencyIcon type="primary" />
         </p>

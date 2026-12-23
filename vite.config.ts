@@ -3,10 +3,10 @@ import { checker } from 'vite-plugin-checker';
 import readableClassnames from 'vite-plugin-readable-classnames';
 import sassDts from 'vite-plugin-sass-dts';
 import tsconfigPaths from 'vite-tsconfig-paths';
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [
     checker({
       typescript: true,
@@ -19,13 +19,14 @@ export default defineConfig({
     }),
     tsconfigPaths(),
   ],
-  base: '',
+  base: command === 'build' ? '/react-burger/' : '/',
   test: {
     globals: true,
     environment: 'jsdom',
     setupFiles: ['./vitest-setup.ts'],
+    exclude: [...configDefaults.exclude, 'e2e/**'],
   },
   server: {
     open: true,
   },
-});
+}));

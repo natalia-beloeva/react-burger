@@ -52,6 +52,7 @@ export const BurgerConstructor = (): React.JSX.Element => {
     <section className={styles.burger_constructor}>
       <div
         ref={dropAreaRef}
+        data-testid="constructor-drop-area"
         className={`${styles.elements} ${isOver && !isPlaceholderHighlighted ? styles.drop_hover : ''}`}
       >
         <div className={`${styles.bun} custom-scroll`}>
