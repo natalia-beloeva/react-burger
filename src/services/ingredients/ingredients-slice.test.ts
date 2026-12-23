@@ -1,16 +1,10 @@
 import { TEST_BUN, TEST_MAIN } from '@/test/test-data';
 import { describe, expect, it } from 'vitest';
 
-import { ingredientsSlice } from '@services/ingredients/ingredients-slice';
+import { ingredientsSlice, initialState } from '@services/ingredients/ingredients-slice';
 import { fetchIngredients } from '@services/ingredients/ingredients-thunks';
 
 const reducer = ingredientsSlice.reducer;
-
-const initialState = {
-  items: [],
-  isLoading: true,
-  error: null,
-};
 
 describe('ingredientsSlice', () => {
   it('returns initial state', () => {

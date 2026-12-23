@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-import type { Locator, Page } from '@playwright/test';
+import { ConstructorPage } from './pages/constructor-page';
+
+import type { Page } from '@playwright/test';
 
 const HARS_DIR = './e2e/hars';
 const ORDER_NUMBER = 12345;
@@ -29,30 +31,19 @@ const mockApi = async (page: Page): Promise<void> => {
 };
 
 test.describe('Constructor page', () => {
-  let modal: Locator;
-  let modalCloseButton: Locator;
-  let bunCard: Locator;
-  let mainCard: Locator;
-
-  const openIngredientModal = async (): Promise<void> => {
-    await mainCard.click();
-    await expect(modal).toBeVisible();
-  };
+  let constructorPage: ConstructorPage;
 
   test.beforeEach(async ({ page }) => {
     await mockApi(page);
-    await page.goto('/');
 
-    const ingredientCards = page.getByTestId('ingredient-card');
-
-    modal = page.getByTestId('modal');
-    modalCloseButton = modal.getByTestId('modal-close');
-    bunCard = ingredientCards.filter({ hasText: BUN.name });
-    mainCard = ingredientCards.filter({ hasText: MAIN.name });
+    constructorPage = new ConstructorPage(page);
+    await constructorPage.goto();
   });
 
   test('shows ingredient details in modal', async ({ page }) => {
-    await openIngredientModal();
+    const { modal } = constructorPage;
+
+    await constructorPage.openIngredientModal(MAIN.name);
 
     await expect(modal).toContainText('Детали ингредиента');
     await expect(modal).toContainText(MAIN.name);
@@ -61,47 +52,45 @@ test.describe('Constructor page', () => {
   });
 
   test('closes ingredient modal by close button', async ({ page }) => {
-    await openIngredientModal();
+    await constructorPage.openIngredientModal(MAIN.name);
 
-    await modalCloseButton.click();
+    await constructorPage.closeModal();
 
-    await expect(modal).toBeHidden();
+    await expect(constructorPage.modal).toBeHidden();
     await expect(page).toHaveURL('/');
   });
 
   test('closes ingredient modal by Escape', async ({ page }) => {
-    await openIngredientModal();
+    await constructorPage.openIngredientModal(MAIN.name);
 
     await page.keyboard.press('Escape');
 
-    await expect(modal).toBeHidden();
+    await expect(constructorPage.modal).toBeHidden();
   });
 
-  test('closes ingredient modal by overlay click', async ({ page }) => {
-    await openIngredientModal();
+  test('closes ingredient modal by overlay click', async () => {
+    await constructorPage.openIngredientModal(MAIN.name);
 
-    await page.getByTestId('modal-overlay').click({ position: { x: 10, y: 10 } });
+    await constructorPage.closeModalByOverlay();
 
-    await expect(modal).toBeHidden();
+    await expect(constructorPage.modal).toBeHidden();
   });
 
   test('builds a burger with drag and drop and places an order', async ({ page }) => {
-    const dropArea = page.getByTestId('constructor-drop-area');
-    const orderButton = page.getByRole('button', { name: 'Оформить заказ' });
+    const { dropArea, orderButton, modal } = constructorPage;
 
     await expect(orderButton).toBeDisabled();
 
-    await bunCard.getByText(BUN.name).dragTo(dropArea);
+    await constructorPage.dragIngredient(BUN.name);
     await expect(dropArea).toContainText(`${BUN.name} (верх)`);
     await expect(dropArea).toContainText(`${BUN.name} (низ)`);
-    await expect(bunCard.getByText('2', { exact: true })).toBeVisible();
+    await expect(constructorPage.getIngredientCounter(BUN.name, 2)).toBeVisible();
 
-    await mainCard.scrollIntoViewIfNeeded();
-    await mainCard.getByText(MAIN.name).dragTo(dropArea);
+    await constructorPage.dragIngredient(MAIN.name);
     await expect(dropArea).toContainText(MAIN.name);
-    await expect(mainCard.getByText('1', { exact: true })).toBeVisible();
+    await expect(constructorPage.getIngredientCounter(MAIN.name, 1)).toBeVisible();
 
-    await expect(page.getByTestId('total-price')).toHaveText(
+    await expect(constructorPage.totalPrice).toHaveText(
       String(BUN.price * 2 + MAIN.price)
     );
 
@@ -113,9 +102,9 @@ test.describe('Constructor page', () => {
     });
 
     await expect(modal).toBeVisible();
-    await expect(page.getByTestId('order-number')).toHaveText(String(ORDER_NUMBER));
+    await expect(constructorPage.orderNumber).toHaveText(String(ORDER_NUMBER));
 
-    await modalCloseButton.click();
+    await constructorPage.closeModal();
     await expect(modal).toBeHidden();
     await expect(dropArea).toContainText('Выберите булки');
     await expect(dropArea).toContainText('Выберите начинку');

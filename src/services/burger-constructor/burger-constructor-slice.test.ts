@@ -10,17 +10,13 @@ import {
   addIngredient,
   burgerConstructorSlice,
   clearConstructor,
+  initialState,
   moveIngredient,
   removeIngredient,
 } from '@services/burger-constructor/burger-constructor-slice';
 import { placeOrder } from '@services/order/order-thunks';
 
 const reducer = burgerConstructorSlice.reducer;
-
-const initialState = {
-  bun: null,
-  ingredients: [],
-};
 
 const filledState = {
   bun: TEST_BUN,

@@ -1,16 +1,14 @@
 import { TEST_ORDER } from '@/test/test-data';
 import { describe, expect, it } from 'vitest';
 
-import { clearOrderInfo, orderInfoSlice } from '@services/order-info/order-info-slice';
+import {
+  clearOrderInfo,
+  initialState,
+  orderInfoSlice,
+} from '@services/order-info/order-info-slice';
 import { fetchOrder } from '@services/order-info/order-info-thunks';
 
 const reducer = orderInfoSlice.reducer;
-
-const initialState = {
-  item: null,
-  isLoading: false,
-  error: null,
-};
 
 describe('orderInfoSlice', () => {
   it('returns initial state', () => {

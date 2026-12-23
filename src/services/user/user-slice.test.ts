@@ -1,7 +1,7 @@
 import { TEST_USER } from '@/test/test-data';
 import { describe, expect, it } from 'vitest';
 
-import { clearUserError, userSlice } from '@services/user/user-slice';
+import { clearUserError, initialState, userSlice } from '@services/user/user-slice';
 import {
   checkUserAuth,
   loginUser,
@@ -14,13 +14,6 @@ const reducer = userSlice.reducer;
 
 const registerData = { ...TEST_USER, password: 'password' };
 const loginData = { email: TEST_USER.email, password: 'password' };
-
-const initialState = {
-  user: null,
-  isAuthChecked: false,
-  isLoading: false,
-  error: null,
-};
 
 const authorizedState = {
   user: TEST_USER,

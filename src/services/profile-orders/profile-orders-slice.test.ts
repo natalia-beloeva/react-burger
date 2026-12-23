@@ -2,6 +2,7 @@ import { TEST_ORDER } from '@/test/test-data';
 import { describe, expect, it } from 'vitest';
 
 import {
+  initialState,
   profileOrdersClose,
   profileOrdersConnecting,
   profileOrdersDisconnect,
@@ -12,13 +13,6 @@ import {
 } from '@services/profile-orders/profile-orders-slice';
 
 const reducer = profileOrdersSlice.reducer;
-
-const initialState = {
-  orders: [],
-  status: 'offline' as const,
-  isLoaded: false,
-  error: null,
-};
 
 const loadedState = {
   orders: [TEST_ORDER],

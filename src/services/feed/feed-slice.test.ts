@@ -8,18 +8,10 @@ import {
   feedMessage,
   feedOpen,
   feedSlice,
+  initialState,
 } from '@services/feed/feed-slice';
 
 const reducer = feedSlice.reducer;
-
-const initialState = {
-  orders: [],
-  total: 0,
-  totalToday: 0,
-  status: 'offline' as const,
-  isLoaded: false,
-  error: null,
-};
 
 const loadedState = {
   orders: [TEST_ORDER],

@@ -10,7 +10,7 @@ type TOrderInfoState = {
   error: string | null;
 };
 
-const initialState: TOrderInfoState = {
+export const initialState: TOrderInfoState = {
   item: null,
   isLoading: false,
   error: null,
